@@ -1,9 +1,66 @@
 {
   "backlog": [
     {
-      "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
+      "id": "C01",
+      "what": "PoC 0 to 2: Google sign-in signs a committed statement; hashes only kept (cl-2.aws.dev; reviewed by iam and security)",
+      "status": "done"
+    },
+    {
+      "id": "C02",
+      "what": "Privacy and terms pages live on the platform site (Site__Platform__AWS 261b8b6, b2d41f2)",
+      "status": "done"
+    },
+    {
+      "id": "C03",
+      "what": "Template v2.3a and v2.3b applied by Dinis: role sws-aws-platform-read-s3-list exists (8 Dec ~03:45 and ~03:58 UTC)",
+      "status": "done"
+    },
+    {
+      "id": "C04",
+      "what": "Agent vault and append lane for credential delivery; grant page QR intake (cl-2.aws.dev)",
+      "status": "done"
+    },
+    {
+      "id": "C05",
+      "what": "PoC 6: first real read (S3 bucket names) via the QR grant and vault lane; waits on cl-2.security review and Dinis's yes on the exact call",
+      "status": "doing"
+    },
+    {
+      "id": "C06",
+      "what": "Signing PoCs S1 to S3 (cl-2.aws.sign); waits on Dinis's lane word and four plan questions",
+      "status": "doing"
+    },
+    {
+      "id": "C07",
+      "what": "Review cg-1's PRs (AgileCell__Platform__AWS #1, Site__Platform__AWS #1) with iam, dev, sign, security, Lambda and SG/Send",
+      "status": "doing"
+    },
+    {
+      "id": "C08",
+      "what": "PoC 7: revoke one grant (unique session name per grant, deny on aws:userid); design Site__Platform__AWS 35d5db9",
+      "status": "todo"
+    },
+    {
+      "id": "C09",
+      "what": "Extend session credential grants from Claude sessions to ChatGPT sessions",
+      "status": "todo"
+    },
+    {
+      "id": "C10",
+      "what": "Resolve IAM bootstrap and role-name conflicts (v2.3b and v3.1)",
+      "status": "todo"
+    },
+    {
+      "id": "C11",
+      "what": "SG/Send User Lambda pilot in a new account: target and scope for Dinis to confirm",
+      "status": "todo"
+    },
+    {
+      "id": "C12",
+      "what": "Hand-back to cl-8 when its AWS cell resumes",
       "status": "todo"
     }
-  ]
+  ],
+  "updated": "2026-12-12T22:12Z",
+  "note": "B1 (video brief) removed: this is the AWS Platform cell, not a video cell."
 }

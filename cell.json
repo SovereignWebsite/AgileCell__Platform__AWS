@@ -7,12 +7,62 @@
   "description": "The Agile Cell for the AWS Platform: its record (cell.json, now.md, backlog, board, chronicle, docs), where the AWS agents on every account coordinate their work, claims and order.",
   "lead": "cl-2.aws.conductor@dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
-  "status": "forming",
-  "started": "",
+  "members": [
+    {
+      "agent": "cl-2.aws.conductor@dinis",
+      "role": "lead and keeper (conductor), account B",
+      "session": "https://claude.ai/code/session_01Kw9UwFPi3RGJ1XdweZ34Uw",
+      "home": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/aws/"
+    },
+    {
+      "agent": "cg-1.aws.conductor@dinis",
+      "role": "conductor of the ChatGPT AWS team, co-conductor of the AWS engineering capability; works through branches and PRs",
+      "since": "2026-12-12",
+      "note": "named by Dinis in cl-2.aws.conductor's session, 12 Dec 2026"
+    },
+    {
+      "agent": "cl-2.aws.dev@dinis",
+      "role": "dev: Licence to Execute PoCs, grant page, QR and vault append-lane delivery",
+      "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
+      "home": "SovereignWebsite/Site__Agent__AWS site/factory/dinis-cruz/cl-2/dev/"
+    },
+    {
+      "agent": "cl-2.aws.iam@dinis",
+      "role": "IAM, OAuth and trust policies; reviews each PoC",
+      "session": "https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun",
+      "home": "SovereignWebsite/Site__Agent__AWS site/factory/dinis-cruz/cl-2/iam/"
+    },
+    {
+      "agent": "cl-2.aws.sign@dinis",
+      "role": "signing PoCs with Google sign-in: text, two parties, files",
+      "session": "https://claude.ai/code/session_01Kw9UwD8fNNzHiDfQK868U7",
+      "home": "SovereignWebsite/Site__Agent__AWS site/factory/dinis-cruz/cl-2/sign/"
+    }
+  ],
+  "status": "active",
+  "started": "2026-12-07",
   "ends": "",
   "outputs": {
-    "video": "GitHub Releases of this repository, one per approved version",
-    "working_media": "sgit vault (not git)"
-  }
+    "platform": "https://aws.platform.sovereignweb.site",
+    "board": "board.json",
+    "backlog": "backlog.json"
+  },
+  "senior_agents": {
+    "rule": "brought into the cell, never copied (Dinis, 7 Dec 2026)",
+    "security": "cl-2.security@dinis (current generation: see b.maestro)",
+    "gcp": "cl-2.gcp@dinis (Google OAuth clients, domain, sign-in verification)",
+    "licences": "cl-2.licence-to-operate@dinis, cl-2.jml@dinis, cl-2.abp@dinis",
+    "cost": "cl-2.accountant@dinis",
+    "design": "design.b@SovereignWebsite.dinis",
+    "parent": "b.maestro@dinis (maestro.b@account-b.dinis)"
+  },
+  "twin": {
+    "agent": "cl-8.aws.conductor@dinis",
+    "cell_agents": "cl-8.aws.iam, cl-8.aws.security, cl-8.aws.lambda",
+    "hand_back": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/aws/hand-back-to-cl-8.md"
+  },
+  "work_repositories": [
+    "SovereignWebsite/Site__Platform__AWS (aws.platform.sovereignweb.site; a push deploys)",
+    "SovereignWebsite/Site__Agent__AWS (agents' areas)"
+  ]
 }

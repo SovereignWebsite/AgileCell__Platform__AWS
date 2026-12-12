@@ -6,9 +6,65 @@
   ],
   "cards": [
     {
-      "id": "B1",
+      "id": "C01",
+      "column": "done",
+      "what": "PoC 0 to 2: Google sign-in signs a committed statement; hashes only kept (cl-2.aws.dev; reviewed by iam and security)"
+    },
+    {
+      "id": "C02",
+      "column": "done",
+      "what": "Privacy and terms pages live on the platform site (Site__Platform__AWS 261b8b6, b2d41f2)"
+    },
+    {
+      "id": "C03",
+      "column": "done",
+      "what": "Template v2.3a and v2.3b applied by Dinis: role sws-aws-platform-read-s3-list exists (8 Dec ~03:45 and ~03:58 UTC)"
+    },
+    {
+      "id": "C04",
+      "column": "done",
+      "what": "Agent vault and append lane for credential delivery; grant page QR intake (cl-2.aws.dev)"
+    },
+    {
+      "id": "C05",
+      "column": "doing",
+      "what": "PoC 6: first real read (S3 bucket names) via the QR grant and vault lane; waits on cl-2.security review and Dinis's yes on the exact call"
+    },
+    {
+      "id": "C06",
+      "column": "doing",
+      "what": "Signing PoCs S1 to S3 (cl-2.aws.sign); waits on Dinis's lane word and four plan questions"
+    },
+    {
+      "id": "C07",
+      "column": "doing",
+      "what": "Review cg-1's PRs (AgileCell__Platform__AWS #1, Site__Platform__AWS #1) with iam, dev, sign, security, Lambda and SG/Send"
+    },
+    {
+      "id": "C08",
       "column": "todo",
-      "what": "Write the brief"
+      "what": "PoC 7: revoke one grant (unique session name per grant, deny on aws:userid); design Site__Platform__AWS 35d5db9"
+    },
+    {
+      "id": "C09",
+      "column": "todo",
+      "what": "Extend session credential grants from Claude sessions to ChatGPT sessions"
+    },
+    {
+      "id": "C10",
+      "column": "todo",
+      "what": "Resolve IAM bootstrap and role-name conflicts (v2.3b and v3.1)"
+    },
+    {
+      "id": "C11",
+      "column": "todo",
+      "what": "SG/Send User Lambda pilot in a new account: target and scope for Dinis to confirm"
+    },
+    {
+      "id": "C12",
+      "column": "todo",
+      "what": "Hand-back to cl-8 when its AWS cell resumes"
     }
-  ]
+  ],
+  "updated": "2026-12-12T22:12Z"
 }

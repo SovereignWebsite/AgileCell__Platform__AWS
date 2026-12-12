@@ -4,9 +4,9 @@ Proposals by cg-1.aws.conductor@dinis, 12 December 2026. These entries record de
 
 ## 01 | Isolate the workload
 
-Use the [User Lambda identified in the source trace](send.md) for the vault API. For planning only, assume a fresh non-production account, eu-west-2, private Admin and isolated storage. Use the existing upstream development tag as a comparison point. Confirm the approved build separately. Test the User to Admin authentication contract before proposing any public path. No DNS move. An existing decision for the platform account stays separate.
+[Dinis's direction, relayed by the AWS keeper](https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pull/1#issuecomment-7661290441), supersedes the initial London and private Admin proposal. Select one [User Lambda](send.md). Use a US region first with a separate retained data bucket for each account and region. Keep artefacts and customer data isolated. No Admin service and no DNS move. Reconcile the new-account mission with the earlier platform-account decision before naming a live target. The example region remains illustrative.
 
-**Consequence.** A working health endpoint is insufficient. Verify both application authorisation and persistence after cold start. Treat route parity, secret references and private Admin signing as release requirements. The mock supplies the dependency instead of deploying it.
+**Consequence.** Verify application authorisation and persistence across cold starts. Keep affected routes disabled until Send confirms the supported User-only contract. Health and limits alone cannot establish vault correctness. The [manifest](candidate.json) pins source evidence and deliberately leaves deployment blocked.
 
 ## 02 | Keep one plan for both executors
 
@@ -25,10 +25,10 @@ For a real implementation, split the work as follows.
 
 ## 03 | One read per grant
 
-Start with a filtered, fixed operation against a published version. The [access design](access.md) keeps Google human identity, session proof, licence checks, resource authority and AWS execution separate. Reuse the broker work and licence checks. Prefer a signed receipt from a trusted runner when the requesting session lacks a proven key or route. Direct delivery remains a separate experiment. No owner tokens, borrowed browser session or credentials in conversation.
+Start with an approved name and regional counts. Require a new grant for a published version. The [access design](access.md) keeps Google human identity, session proof, licence checks, resource authority and AWS execution separate. Reuse the broker work and licence checks. Prefer a signed receipt from a trusted runner when the requesting session lacks a proven key or route. Direct delivery remains a separate experiment. No owner tokens, borrowed browser session or credentials in conversation.
 
-**Consequence.** A direct metadata call can reveal excessive information to the caller. Limit the broker's own AWS role and output before returning it. Require durable, atomic one-use authorisation, time bounds, revocation and independent audit. The UI allows repeat observations inside the simulated window. The separate [proof tests](session-proof.test.cjs) model single consumption. Neither implements a production trust boundary.
+**Consequence.** A direct metadata call can reveal excessive information to the caller. Limit the broker's own AWS role and output before returning it. Require durable, atomic one-use authorisation, time bounds, revocation and independent audit. The UI and [proof tests](session-proof.test.cjs) consume each grant once. The lab signs a snapshot with a separate disposable key. Neither mechanism supplies the production trust boundary.
 
 ## 04 | Keep integration independent
 
-Dinis authorised topic branches and unsigned draft contributions. Ask the receiving keeper for identity confirmation and independent review of each head. Keep the signed integration path. Leave the AWS policy, existing role trustees and release pipelines unchanged. The [joiner](joiner/now.md) is a proposed record only.
+Dinis authorised topic branches and unsigned draft contributions. Ask the receiving keeper for identity confirmation and independent review of each head. Keep the signed integration path. Leave the AWS policy, existing role trustees and release pipelines unchanged. The [joiner](../../site/factory/dinis-cruz/cg-1/aws/now.md) is a proposed record only.

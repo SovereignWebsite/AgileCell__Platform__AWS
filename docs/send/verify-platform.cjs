@@ -109,6 +109,7 @@ async function main() {
       chromium: browser.version(), ...summary, calls, hashesMatch, duplicates,
       hashesRawBytes: hash === digest(body), hashesStringCoercion: hash === digest(String(body))
     }, null, 2))
+    assert.equal(hash, digest(body), "SigV4 must hash the exact binary body. Block binary uploads until this passes.")
   } finally {
     try { if (browser) await browser.close() } finally { close(app?.server); close(api?.server) }
   }

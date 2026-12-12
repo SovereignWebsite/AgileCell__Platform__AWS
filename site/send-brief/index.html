@@ -70,41 +70,43 @@
     <div class="hero"><div class="wrap">
       <div>
         <p class="label">Decision brief &nbsp; / &nbsp; SG/Send</p>
-        <h1>Deploy from a browser.<br><span>Verify one release.</span></h1>
-        <p class="intro">The User Lambda serves the vault API. Rehearse it with a private Admin service in a new development account. Give one agent a short window to check the result.</p>
+        <h1>Inspect first.<br><span>Deploy one Lambda.</span></h1>
+        <p class="intro">Start with one approved name and two regional counts. The offline lab lets Claude and ChatGPT rehearse the same check. A separate step rehearses the User Lambda release.</p>
       </div>
-      <div class="route" role="group" aria-label="Proposed release and verification sequence">
-        <div class="row"><span class="step">01</span><div><b>Owner reviews the change</b><small>Account, region, build and permissions</small></div></div>
-        <div class="row"><span class="step">λ</span><div><b>Stage the User Lambda</b><small>Browser or runner · Private storage</small></div></div>
-        <div class="row"><span class="step">03</span><div><b>Approve a separate read</b><small>One session · One version · 15 minutes</small></div></div>
-        <div class="row"><span class="step">04</span><div><b>Return a filtered report</b><small>Check version, health and errors, then expire</small></div></div>
+      <div class="route" role="group" aria-label="Proposed inspection and release sequence">
+        <div class="row"><span class="step">01</span><div><b>Review one request</b><small>Session key, account, region and fields</small></div></div>
+        <div class="row"><span class="step">02</span><div><b>Filter before returning results</b><small>Approved name only · Flag count gaps</small></div></div>
+        <div class="row"><span class="step">03</span><div><b>Check the evidence independently</b><small>One use · 15 minutes · Separate key pin</small></div></div>
+        <div class="row"><span class="step">λ</span><div><b>Review a regional release</b><small>One User function · Retained storage</small></div></div>
       </div>
     </div></div>
     <div class="wrap">
       <div class="figures">
-        <div><strong>31/31</strong><span>New lab tests passed, including five browser journeys.</span></div>
-        <div><strong>13/13</strong><span>AWS preflights accepted the requested method and headers.</span></div>
-        <div><strong>0</strong><span>Live deployments, IAM changes or agent grants in this review.</span></div>
+        <div><strong>55/55</strong><span>Lab tests passed, including seven browser journeys.</span></div>
+        <div><strong>2</strong><span>Simulated sessions compared on the same inventory.</span></div>
+        <div><strong>0</strong><span>Live deployments, role changes or agent grants.</span></div>
       </div>
-      <h2>What we can rely on</h2>
+      <h2>What we know</h2>
       <div class="grid">
-        <section><p class="label">Observed</p><h3>The AWS console already works with a twin</h3><p>The deployed Lambda view showed three sample functions. The code includes Google sign-in, STS and signed requests. The separate roles site still has an introductory page.</p></section>
-        <section><p class="label">Tested offline</p><h3>Two ways to apply one plan</h3><p>The new lab signs a local example or simulates a protected job. Both paths support fresh installs, updates, failure and rollback. A separate owner decision starts verification.</p></section>
-        <section><p class="label open">Still open</p><h3>Prove the last step in AWS</h3><p>A preflight says nothing about permission or the final response. We still need a signed build, actual account inventory, a live health check and evidence that access ends.</p></section>
+        <section><p class="label">Existing platform</p><h3>A useful starting point</h3><p>We observed three sample functions in the public twin. Source code covers Google sign-in, STS and request signing. The separate roles site was introductory. No live account was inspected.</p></section>
+        <section><p class="label">Tested offline</p><h3>One read per approval</h3><p>The lab checks a session key, rejects replay and flags missing coverage. Node verified a browser export. Both deployment paths also passed installation, update and rollback rehearsals.</p></section>
+        <section><p class="label open">Unverified</p><h3>Live identity and release</h3><p>A disposable key proves only file integrity. The session needs an approved identity and a trusted executor. We still need a signed build and evidence that the selected vault routes work without Admin.</p></section>
       </div>
       <section class="decision">
-        <div><p class="label">For Dinis</p><h2>Confirm the pilot scope</h2></div>
-        <div><p><b>Proposed target</b> · User Lambda from the v0.34.6 source baseline, private Admin, new development account, London (eu-west-2), synthetic data only. Keep existing domains untouched.</p>
-          <p>The earlier plan used the platform account. Confirm this is a separate pilot. The team can continue offline now. Each live change, spend and session grant needs a separate decision.</p></div>
+        <div><p class="label">For Dinis</p><h2>Define the first view</h2></div>
+        <div><p><b>Already agreed</b> · Read first. One SG/Send User Lambda, US first and one private data bucket per region. You will coordinate with Send.</p>
+          <p><b>Next decision</b> · Tell us which fields and relationships the map should show. Before a real read, confirm the account alias, exact region and allowed function names privately. The lab uses us-east-1 as an example.</p>
+          <p>Offline work can continue. Every real read, grant, change, deployment and spend needs a separate decision.</p></div>
       </section>
       <h2>Before the first live run</h2>
-      <details open><summary>01 &nbsp; Resolve who owns the S3 role</summary><p>Two setup templates declare the same role name with different permissions. Reconcile those definitions before bootstrap. Keep the existing S3 listing experiment separate from a Lambda verifier.</p></details>
-      <details><summary>02 &nbsp; Stage an immutable build in the target region</summary><p>The browser signer treated ZIP bytes as text. Start with a pre-staged, versioned release. Try direct CloudFormation change sets first. Keep a protected runner for blocked calls. A successful workflow can contain skipped deployment steps, so verify each result.</p></details>
-      <details><summary>03 &nbsp; Clear the agent identity and output boundary</summary><p>Complete the ChatGPT joiner review and verify the current Claude environment restrictions. Start with one filtered metadata read. The agent needs the version, runtime and digest comparison. Keep raw configuration, logs, vault data and credentials out of its response.</p></details>
+      <details open><summary>01 &nbsp; Prove a safe inventory read</summary><p>Tag discovery may miss a function. Configuration calls can return sensitive values. Keep credentials in the executor, omit tags and raw settings, and compare the regional counts before drawing conclusions. A gap needs investigation.</p></details>
+      <details><summary>02 &nbsp; Resolve role ownership and identity</summary><p>Two setup templates share an S3 role name with different permissions. Hold v3.1. Complete the ChatGPT joiner, key, licence and Security reviews. The AWS keeper retains the shared board.</p></details>
+      <details><summary>03 &nbsp; Verify the build and both release paths</summary><p>The source manifest reproduces, but the platform signer still fails the binary test at the surveyed revision. Prefer regional artefacts and direct CloudFormation once approved. Keep a protected runner for incompatible browser calls. Check code bytes, route permissions, cold starts, health, errors and recovery independently.</p></details>
       <nav class="links" aria-label="Review the evidence">
         <a href="https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1">Browser lab PR</a>
-        <a href="https://github.com/SovereignWebsite/AgileCell__Platform__AWS/tree/work/cg-1.aws.conductor-send-brief">AWS cell review branch</a>
-        <a href="https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pulls">Cell reviews</a>
+        <a href="https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pull/1">AWS cell PR</a>
+        <a href="https://github.com/SovereignWebsite/AgileCell__Platform__AWS/blob/work/cg-1.aws.conductor-send-brief/docs/send/README.md">Technical evidence</a>
+        <a href="https://github.com/SovereignWebsite/AgileCell__Platform__AWS/blob/work/cg-1.aws.conductor-send-brief/docs/send/handoff.md">Claude handoff</a>
         <a href="https://aws.platform.sovereignweb.site/?twin">Existing public twin</a>
       </nav>
     </div>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wcCf0YNvd/tOEzHY3cuTrj3sTTHw5gfKr3PMVDDsg8s=' 'sha256-V/ak/Htou7Pj+vfiOR2NnIep4Kqcz+zt/1xv4PiqkTQ=' 'sha256-nQuA5P84QQVVp+Xg8PDusI7NZ+aaeEUpnJKmtr2RG7U=' 'sha256-AgPFPIaQyACwOr4ULjG24TYoFzQweyBVFq4FmjGS8RQ=' 'sha256-l8ktCwfSoOkj8QHW/DI3Hf7cvAMtuKNdyGhahhR+LJM=' 'sha256-Y5hndPovIS+ErGewMMY1nEE5IEHeSnNSNxHHVUpP7Y0='; style-src 'sha256-QwYR1SYpEfYJ+GDDlLVom6f+W0UTbDbnCc5S2VxAyUo='; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>SG/Send deployment lab | AWS Platform</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wcCf0YNvd/tOEzHY3cuTrj3sTTHw5gfKr3PMVDDsg8s=' 'sha256-V/ak/Htou7Pj+vfiOR2NnIep4Kqcz+zt/1xv4PiqkTQ=' 'sha256-nQuA5P84QQVVp+Xg8PDusI7NZ+aaeEUpnJKmtr2RG7U=' 'sha256-+EQ2Vmw2vWHVIiz6RkqT/+YjiGjvVDw9Jh2HIjo3V14=' 'sha256-TQK1I3qOX+/A8FY7i4dt/CdLYNAKY5KG1VMUxB62mTk=' 'sha256-mKs88THZJU9Zux8jOUJYKhDnCOS6b7z66wF23HSbk+Q=' 'sha256-tROyInfhvvsDLfQsff1uWmKse8IczdMvU42ebX82kco=' 'sha256-zyQFtkKmEnxCKAOeFQI8PRBGPAfpoRSOi7iBXQiOyUg='; style-src 'sha256-QwYR1SYpEfYJ+GDDlLVom6f+W0UTbDbnCc5S2VxAyUo='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SG/Send inspection lab | AWS Platform</title>
   <meta name="description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AWS Platform Sovereign Website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://aws.platform.sovereignweb.site/poc/send-lab/">
-  <meta property="og:title" content="SG/Send deployment lab | AWS Platform">
+  <meta property="og:title" content="SG/Send inspection lab | AWS Platform">
   <meta property="og:description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
   <meta property="og:image" content="https://aws.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AWS Platform Sovereign Website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SG/Send deployment lab | AWS Platform">
+  <meta name="twitter:title" content="SG/Send inspection lab | AWS Platform">
   <meta name="twitter:description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
   <meta name="twitter:image" content="https://aws.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
   <link rel="canonical" href="https://aws.platform.sovereignweb.site/poc/send-lab/">
@@ -149,23 +149,23 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   <main class="shell" id="main">
     <div class="row heading">
       <div><p class="eyebrow">Factory lab &nbsp; / &nbsp; Development</p>
-        <h1>Release the User Lambda</h1>
-        <p class="lede">Rehearse a change, then let one agent check it. Everything stays in this tab.</p></div>
+        <h1>Inspect the User Lambda</h1>
+        <p class="lede">Approve one filtered read. Compare results, then rehearse a regional release.</p></div>
       <button id="login" type="button">Simulate Google sign-in</button>
     </div>
     <nav class="tabs" aria-label="Workspace">
-      <button id="deployTab" type="button" aria-current="page">01 &nbsp; Deployment</button>
-      <button id="accessTab" type="button">02 &nbsp; Agent access</button>
+      <button id="accessTab" type="button" aria-current="page">01 &nbsp; Inspection</button>
+      <button id="deployTab" type="button">02 &nbsp; Deployment</button>
       <button id="recordTab" type="button">03 &nbsp; Evidence</button>
     </nav>
     <p id="notice" role="status" hidden></p>
-    <div id="deployment" class="workspace">
+    <div id="deployment" class="workspace" hidden>
       <section class="card settings">
         <h2>Target and build</h2>
         <label for="account">Account</label>
-        <select id="account"><option value="twin-new">New account · empty</option><option value="twin-dev">Development · existing</option></select>
+        <select id="account"><option value="twin-new">New account · empty</option><option value="twin-dev" selected>Development · existing</option></select>
         <label for="region">Region</label>
-        <select id="region"><option value="eu-west-2">London · eu-west-2</option><option value="eu-west-1">Ireland · eu-west-1</option><option value="us-east-1">N. Virginia · us-east-1</option></select>
+        <select id="region"><option value="eu-west-2">London · eu-west-2</option><option value="eu-west-1">Ireland · eu-west-1</option><option value="us-east-1" selected>N. Virginia · us-east-1</option></select>
         <div class="pair">
           <div><label for="release">Build fixture</label><select id="release"><option>r17</option><option selected>r18</option><option>r19</option></select></div>
           <div><label for="memory">Memory</label><select id="memory"><option value="512">512 MB</option><option value="1024" selected>1024 MB</option><option value="1536">1536 MB</option></select></div>
@@ -175,7 +175,7 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
           <label class="route"><input type="radio" name="route" value="pipeline"><span><b>B &nbsp; Protected pipeline</b><small>Approved digest to runner</small></span></label>
         </fieldset>
         <label for="fault">Test scenario</label>
-        <select id="fault"><option value="none">Normal release</option><option value="health">Health check fails</option><option value="dependency">Append dependency missing</option><option value="digest">Artefact changed</option><option value="denied">IAM denies change</option></select>
+        <select id="fault"><option value="none">Normal release</option><option value="health">Health check fails</option><option value="dependency">Append dependency missing</option><option value="digest">Artefact changed</option><option value="denied">IAM denies change</option><option id="dispatchFault" value="dispatch" disabled>Runner target changed</option></select>
         <button id="inspect" type="button" class="outline full">Inspect and refresh plan</button>
       </section>
       <div class="stack">
@@ -209,34 +209,46 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
         </section>
       </div>
     </div>
-    <div id="access" class="workspace" hidden>
+    <div id="access" class="workspace">
       <section class="card settings">
         <h2>Session request</h2>
         <p id="accessTarget"></p>
-        <label for="agent">Simulated session</label><select id="agent"><option value="chatgpt">ChatGPT · QA</option><option value="claude">Claude · Lambda</option></select>
-        <label for="profile">Permission profile</label><select id="profile"><option value="verify">Deployment verifier</option><option value="metadata">Metadata reader</option></select>
-        <button id="request" type="button" class="full">Create request</button>
-        <p>One function version. Read-only for 15 minutes. The simulated broker returns selected fields and keeps credentials out of the session.</p>
-        <button id="return" type="button" class="outline">Back to deployment</button>
+        <label for="agent">Simulated session</label><select id="agent"><option value="chatgpt">ChatGPT · AWS Conductor</option><option value="claude">Claude · AWS Dev</option></select>
+        <label for="profile">Permission profile</label><select id="profile"><option value="inventory">Regional discovery</option><option value="metadata">Version metadata</option><option value="verify">Deployment verifier</option></select>
+        <button id="request" type="button" class="full" disabled>Create request</button>
+        <p>One use within 15 minutes. The simulated broker checks the session key and returns filtered results. No AWS credentials are issued.</p>
+        <button id="return" type="button" class="outline">Choose target or plan release</button>
       </section>
       <section class="card">
         <div class="row"><h2>Owner review</h2><span id="grantState" class="tag"></span></div>
         <p id="instruction"></p>
+        <div id="preview" class="map">
+          <span class="eyebrow">Proposed read</span>
+          <div class="flow" role="group" aria-label="Access path">
+            <div><span class="symbol" aria-hidden="true">1</span><b>Owner</b><small>Reviews scope</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">2</span><b>Broker</b><small>Checks key</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">λ</span><b>Lambda</b><small>Local fixture</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">✓</span><b>Agent</b><small>Filtered result</small></div>
+          </div>
+          <p id="projection"></p>
+        </div>
         <div id="rights"></div>
         <details id="raw" hidden><summary>Machine-readable request</summary><pre id="requestJson"></pre><button id="saveRequest" type="button" class="outline">Save request JSON</button></details>
-        <div class="actions" id="decision" hidden><button type="button" id="allow">Approve 15 minutes</button><button type="button" class="outline" id="deny">Reject</button></div>
+        <div class="actions" id="decision" hidden><button type="button" id="allow">Approve one simulated read</button><button type="button" class="outline" id="deny">Reject</button></div>
         <div id="active" hidden>
           <div class="row clock"><b>Time remaining</b><strong id="clock"></strong></div>
           <label for="drift">Independent observation</label>
-          <select id="drift"><option value="none">Expected deployment</option><option value="version">Version mismatch</option><option value="health">Unhealthy endpoint</option><option value="errors">Unexpected errors</option></select>
-          <div class="actions"><button id="verify" type="button">Run verification</button><button type="button" class="outline" id="stop">Stop access</button><button type="button" class="outline" id="expire">Advance 15 min</button></div>
+          <select id="drift"><option value="none">Expected result</option><option value="gap">Regional count mismatch</option><option value="version">Version mismatch</option><option value="health">Unhealthy endpoint</option><option value="errors">Unexpected errors</option></select>
+          <div class="actions"><button id="verify" type="button">Run approved check</button><button type="button" class="outline" id="stop">Stop access</button><button type="button" class="outline" id="expire">Advance 15 min</button></div>
         </div>
         <div id="report"></div>
       </section>
     </div>
     <section class="card" id="record" hidden>
-      <div class="row"><h2>Evidence journal</h2><button id="save" type="button">Save evidence JSON</button></div>
-      <p>Simulated events in UTC. The journal resets when this page closes. A JSON export includes reviewed plans and filtered reports.</p>
+      <div class="row"><h2>Evidence journal</h2><button id="save" type="button" disabled>Save evidence JSON</button></div>
+      <p>Simulated events in UTC. The journal resets when this page closes. The export includes reviewed plans, filtered reports and a hash chain signed by a disposable key.</p>
+      <p>Record this public key fingerprint separately before download. It verifies this snapshot only. It cannot prove identity or live activity.</p>
+      <p class="mono" id="pin"></p>
       <ol id="journal"></ol>
     </section>
   </main>
@@ -556,17 +568,200 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   root.LambdaApi = LambdaApi;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
+  <script>// Standalone lab adapter. Follow sign-core.mjs's JSON ordering, tagging each
+// record as [domain, data]. Binary artefacts never pass through a text codec.
+(function (root) {
+  'use strict';
+  const encoder = new TextEncoder();
+  function json(value) {
+    if (value === null || typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value))
+      return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + Array.from(value, json).join(',') + ']';
+    if (typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype)
+      return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + json(value[k])).join(',') + '}';
+    throw new TypeError('Expected plain JSON data');
+  }
+  function canonical(domain, data) {
+    if (typeof domain !== 'string' || !domain.trim()) throw new TypeError('Missing digest domain');
+    return encoder.encode(json([domain, data]));
+  }
+  function raw(bytes) {
+    if (bytes instanceof ArrayBuffer) return new Uint8Array(bytes);
+    if (bytes instanceof Uint8Array) return bytes;
+    throw new TypeError('Expected raw bytes');
+  }
+  function toHex(bytes) {
+    return Array.from(raw(bytes), x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function fromHex(hex) {
+    if (typeof hex !== 'string' || !/^(?:[a-f0-9]{2})+$/i.test(hex)) throw new TypeError('Invalid hex');
+    return Uint8Array.from(hex.match(/../g), pair => parseInt(pair, 16));
+  }
+  async function sha256(bytes) {
+    return toHex(await crypto.subtle.digest('SHA-256', raw(bytes)));
+  }
+  const digest = (domain, data) => sha256(canonical(domain, data));
+
+  // Lambda's CodeSha256 is standard padded base64 of exactly 32 bytes.
+  function hexToBase64(hex) {
+    if (typeof hex !== 'string' || hex.length !== 64) throw new TypeError('Invalid SHA-256 digest');
+    return btoa(String.fromCharCode(...fromHex(hex)));
+  }
+  function base64ToHex(value) {
+    if (typeof value !== 'string' || value.length !== 44) throw new TypeError('Invalid CodeSha256');
+    const hex = toHex(Uint8Array.from(atob(value), c => c.charCodeAt(0)));
+    if (hexToBase64(hex) !== value) throw new TypeError('Non-canonical CodeSha256');
+    return hex;
+  }
+  root.SendBytes = Object.freeze({ canonical, sha256, digest, toHex, fromHex, hexToBase64, base64ToHex });
+})(globalThis);
+</script>
+  <script>// Integrity of one simulated export. The reviewer must obtain the tab's pin
+// separately. This cannot attest to an AWS call, an identity or the latest export.
+(function (root) {
+  'use strict';
+  const { canonical, digest, sha256, toHex, fromHex } = root.SendBytes;
+  const schema = 'send-lab/receipt/0.1';
+  const algorithm = 'ECDSA-P256-SHA256-raw-rs';
+  const curve = { name: 'ECDSA', namedCurve: 'P-256' };
+  const signing = { name: 'ECDSA', hash: 'SHA-256' };
+  const record = obj => obj && typeof obj === 'object' && Object.getPrototypeOf(obj) === Object.prototype;
+  const exact = (obj, keys) => record(obj) && Object.keys(obj).length === keys.length &&
+    keys.every(key => Object.hasOwn(obj, key));
+  const hex = (text, length) => typeof text === 'string' && text.length === length && /^[a-f0-9]+$/.test(text);
+
+  function valid(data) {
+    const fields = ['time', 'scope', 'message'];
+    return exact(data, ['simulated', 'events', 'plans', 'requests', 'reports']) && data.simulated === true &&
+      ['plans', 'requests', 'reports'].every(k => Array.isArray(data[k]) && data[k].every(record)) &&
+      Array.isArray(data.events) && data.events.every(event => exact(event, fields) &&
+        fields.every(k => typeof event[k] === 'string') && Number.isFinite(Date.parse(event.time)));
+  }
+
+  async function chain(events) {
+    let previous = null;
+    for (const [index, event] of events.entries())
+      previous = await digest('send-lab/event/0.1', [index, previous, event]);
+    return previous;
+  }
+
+  async function create() {
+    const keys = await crypto.subtle.generateKey(curve, false, ['sign', 'verify']);
+    const raw = await crypto.subtle.exportKey('raw', keys.publicKey);
+    const pin = await sha256(raw); // SEC1 uncompressed public point, 65 bytes
+    async function seal(input) {
+      const data = structuredClone(input); // snapshot before the first await
+      if (!valid(data)) throw new Error('Expected a simulated evidence journal');
+      const header = { schema, algorithm, public_key: toHex(raw), head: await chain(data.events) };
+      const bytes = canonical(schema, { data, header });
+      const signature = toHex(await crypto.subtle.sign(signing, keys.privateKey, bytes));
+      return { ...data, receipt: { ...header, signature } };
+    }
+    return Object.freeze({ pin, seal });
+  }
+
+  async function verify(input, trustedPin) {
+    try {
+      const { receipt, ...data } = structuredClone(input);
+      if (!hex(trustedPin, 64) || !valid(data) ||
+          !exact(receipt, ['schema', 'algorithm', 'public_key', 'head', 'signature'])) return false;
+      const { signature, ...header } = receipt;
+      if (header.schema !== schema || header.algorithm !== algorithm || !hex(signature, 128) ||
+          !hex(header.public_key, 130) || !header.public_key.startsWith('04')) return false;
+      const raw = fromHex(header.public_key);
+      if (await sha256(raw) !== trustedPin) return false;
+      const key = await crypto.subtle.importKey('raw', raw, curve, false, ['verify']);
+      const bytes = canonical(schema, { data, header });
+      return await crypto.subtle.verify(signing, key, fromHex(signature), bytes) &&
+        header.head === await chain(data.events);
+    } catch { return false; }
+  }
+
+  root.SendReceipt = Object.freeze({ create, verify });
+})(globalThis);
+</script>
+  <script>// Offline projection of GetResources pages and the regional FunctionCount.
+// In production the trusted reader must hold the credentials, fix the region and
+// lambda:function filter, and follow the continuation tokens itself.
+(function (root) {
+  'use strict';
+  const isName = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value);
+
+  function check(condition) {
+    if (!condition) throw new Error('Invalid inventory fixture or scope');
+  }
+  function record(value, fields) {
+    check(value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype);
+    for (const key of Reflect.ownKeys(value)) {
+      check(fields.includes(key) && Object.hasOwn(Object.getOwnPropertyDescriptor(value, key), 'value'));
+    }
+  }
+
+  function project(scope, pages, functionCount) {
+    const required = ['account', 'region', 'allowedNames', 'accountId'];
+    record(scope, required);
+    check(required.every(key => Object.hasOwn(scope, key)));
+    const { account, region, allowedNames, accountId } = scope;
+    check(['twin-new', 'twin-dev'].includes(account) && ['us-east-1', 'eu-west-1', 'eu-west-2'].includes(region));
+    check(typeof accountId === 'string' && /^[0-9]{12}$/.test(accountId));
+    check(Array.isArray(allowedNames));
+    for (const name of allowedNames) check(isName(name) && !/[0-9]{12}/.test(name));
+    check(Number.isSafeInteger(functionCount) && functionCount >= 0 && Array.isArray(pages) && pages.length);
+
+    const prefix = 'arn:aws:lambda:' + region + ':' + accountId + ':function:';
+    const tokens = new Set();
+    const seen = new Set();
+    for (const [index, page] of pages.entries()) {
+      record(page, ['ResourceTagMappingList', 'PaginationToken']);
+      const token = Object.hasOwn(page, 'PaginationToken') ? page.PaginationToken : '';
+      check(typeof token === 'string' && token.trim() === token && !tokens.has(token));
+      check((index === pages.length - 1) === (token === ''));
+      tokens.add(token);
+      check(Object.hasOwn(page, 'ResourceTagMappingList') && Array.isArray(page.ResourceTagMappingList));
+      for (const item of page.ResourceTagMappingList) {
+        record(item, ['ResourceARN', 'Tags']);
+        check(!Object.hasOwn(item, 'Tags') || Array.isArray(item.Tags));
+        check(Object.hasOwn(item, 'ResourceARN') && typeof item.ResourceARN === 'string' && item.ResourceARN.startsWith(prefix));
+        const name = item.ResourceARN.slice(prefix.length);
+        check(isName(name));
+        seen.add(name);
+      }
+    }
+    // No ARN, tag, continuation token or unapproved name leaves this boundary.
+    // Equal counts are a consistency check, never proof of a stable snapshot.
+    const names = Object.freeze([...seen].filter(name => allowedNames.includes(name)).sort());
+    return Object.freeze({ account, region, names, matched: seen.size, total: functionCount, complete: seen.size === functionCount });
+  }
+
+  function fixture(account, region, hasUser, scenario = 'none') {
+    check(typeof region === 'string' && typeof hasUser === 'boolean' && ['none', 'gap'].includes(scenario));
+    const accountId = (account === 'twin-dev' ? '1' : '2').repeat(12);
+    const name = 'sg-send-user--dev';
+    const resources = hasUser ? [{ ResourceARN: 'arn:aws:lambda:' + region + ':' + accountId + ':function:' + name,
+      Tags: [{ Key: 'example', Value: 'omitted' }] }] : [];
+    return project({ account, region, allowedNames: [name], accountId }, [{ ResourceTagMappingList: resources }],
+      resources.length + Number(scenario === 'gap'));
+  }
+
+  root.SendInventory = Object.freeze({ project, fixture });
+})(globalThis);
+</script>
   <script>// A deterministic plan over synthetic regional releases. No account IDs or credentials.
 (function (root) {
   'use strict';
-  const { Plans } = root;
+  const { Plans, SendBytes } = root;
   const name = 'sg-send-user--dev';
   const runtime = 'python3.13';
   const stack = 'sws-send-dev';
   const regions = ['eu-west-2', 'eu-west-1', 'us-east-1'];
-  const releases = ['r17', 'r18', 'r19'];
-  const files = Object.fromEntries(releases.map(key => [key, 'OFFLINE fixture ' + key + ' / User Lambda']));
-  const hash = text => Plans.templateHash(text);
+  const planDomain = 'send-lab/plan/0.2';
+  const bucketFor = (account, region) => 'sws-send-' + account + '-' + region;
+  // Mock release catalogue. Pins are fixed independently of the bytes read at execution.
+  const pins = Object.freeze({
+    r17: 'abde55ae89c14ff254c2df120b05cbfbb884866d4b44105786902c65b196b19e',
+    r18: '95d26cbb5accf30b03a2fd1a84687145e3bf034eeca7bfa1e6e8f95a8aea1792',
+    r19: 'ebe2192beccae864a0daeeba013fa5cc84e0a8bd18c5c74da499edfebadf0c51'
+  });
   const freeze = value => {
     if (value && typeof value === 'object') {
       Object.values(value).forEach(freeze);
@@ -580,10 +775,16 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   function validate(account, region) {
     ensure(['twin-new', 'twin-dev'].includes(account) && regions.includes(region), 'Unknown deployment scope');
   }
-  async function release(key, region) {
-    ensure(releases.includes(key) && regions.includes(region), 'Unknown release or region');
+  function release(key, region) {
+    ensure(typeof key === 'string' && Object.hasOwn(pins, key) && regions.includes(region), 'Unknown release or region');
     return { release: key, key: 'releases/' + region + '/user/' + key + '.zip',
-      objectVersion: 'fixture-' + key, sha256: await hash(files[key]) };
+      objectVersion: 'fixture-' + key, sha256: pins[key] };
+  }
+  // Nine synthetic bytes per object, including CR, NUL and 0xff. No deployable code.
+  function readFixture(objectVersion) {
+    const version = { 'fixture-r17': 17, 'fixture-r18': 18, 'fixture-r19': 19 }[objectVersion];
+    ensure(Number.isInteger(version), 'Missing fixture version');
+    return Uint8Array.of(0x50, 0x4b, 3, 4, 0, 0xff, 13, 10, version);
   }
   const resource = (logicalId, type, action) => ({ logicalId, type: 'AWS::' + type, action });
   function changes(action, version) {
@@ -608,25 +809,27 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     ensure(['direct', 'pipeline'].includes(route) && [512, 1024, 1536].includes(memory), 'Unknown route or memory');
     ensure(rollback === undefined || typeof rollback === 'boolean', 'Invalid rollback flag');
     ensure(!rollback || previous, 'No previously healthy version');
-    const artifact = await release(rollback ? previous.artifact.release : key, region);
+    const artifact = release(rollback ? previous.artifact.release : key, region);
     const same = current && current.artifact.sha256 === artifact.sha256 && current.memory === memory;
     const action = rollback ? 'rollback' : !current ? 'install' : same ? 'unchanged' : 'update';
     const next = rollback ? previous : same ? current : { artifact, memory, version: String(serial + 1) };
-    const definition = { schema: 'send-lab/deployment/0.1', simulated: true, account, region, stack, name,
+    const bucket = bucketFor(account, region);
+    const definition = { schema: 'send-lab/deployment/0.2', simulated: true, account, region, stack, name,
       runtime, architecture: 'x86_64', urlAuth: 'AWS_IAM', alias: 'serving', storage: 'private-retained',
-      dependencies: 'regional-zip-loader', admin: 'separate-private-fixture', ...next };
+      bucket, dependencies: 'regional-zip-loader', artifact, memory: next.memory, version: next.version };
     const diff = changes(action, next.version);
     const blockers = Plans.refuseChangeSet('', diff);
-    if (!ready) blockers.push('Onboard the account first. A separate owner step supplies the roles, private Admin dependency and regional artefacts.');
+    if (!ready) blockers.push('Onboard the account first. A separate owner step supplies the roles and regional artefacts.');
+    if (current && inventory.bucket !== bucket) blockers.push('Review the existing regional storage binding before changing this stack.');
     const permissions = [
       [route === 'direct' ? 'Browser change role' : 'Pipeline role via OIDC', 'cloudformation:CreateChangeSet, DescribeChangeSet, ExecuteChangeSet, DescribeStacks, DescribeStackEvents on sws-send-dev. Pass only the dedicated stack role.'],
       ['Stack role', action === 'rollback' ? 'Read the retained version and update only the serving alias.' :
         'Manage the listed function, version, alias and IAM-only URL. Pass only its runtime role. Read the pinned build. Scope S3 and log setup to this stack.'],
-      ['Runtime role', 'Write function logs, read the pinned dependencies and use the dedicated app storage. Keep Admin data separate.'],
+      ['Runtime role', 'Write function logs, read the pinned dependencies and use only the private vault bucket ' + bucket + '.'],
       ['Smoke runner', 'Invoke this version and its IAM-only URL for synthetic checks. No deployment or IAM rights.']
     ];
     const details = { definition, action, route, inventoryRevision: revision, current, changes: diff, permissions, blockers };
-    return freeze({ ...details, id: await hash(JSON.stringify(details)) });
+    return freeze({ ...details, id: await SendBytes.digest(planDomain, details) });
   }
   // Browser route signs a real Query API request shape. No transport to AWS exists here.
   async function direct(plan, log) {
@@ -641,17 +844,28 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     await log('Browser signed ExecuteChangeSet locally with dummy inputs. Transport intercepted.');
     return { kind: 'direct', changeSet: 'review-' + plan.id };
   }
-  // Trusted-runner seam. Only a reviewed immutable plan reference crosses it.
+  // The dispatch carries a reference only. The simulated runner uses separately
+  // recorded inputs, fresh inventory and the pinned catalogue, never a sent plan.
   function job(plan) {
     return { workflow: 'send-lab-only', planId: plan.id, environment: plan.definition.account, region: plan.definition.region };
   }
-  async function pipeline(plan, log) {
-    const dispatch = job(plan);
-    await log('Queued a simulated job for the approved plan digest.');
-    const expected = await hash(JSON.stringify(Object.fromEntries(Object.entries(plan).filter(([k]) => k !== 'id'))));
-    ensure(dispatch.planId === expected, 'Runner rejected the plan digest');
-    await log('Runner matched the digest and simulated an OIDC exchange for the change role.');
-    return { kind: 'pipeline', dispatch };
+  async function rebuild(record, inspect, fault) {
+    const inventory = await inspect(record.account, record.region);
+    const rebuilt = await plan(inventory, record.selection);
+    ensure(!rebuilt.blockers.length && rebuilt.action !== 'unchanged' && rebuilt.id === record.id, 'Plan changed');
+    const { artifact } = rebuilt.definition;
+    const payload = readFixture(artifact.objectVersion);
+    if (fault === 'digest') payload[6] ^= 1;
+    ensure(await SendBytes.sha256(payload) === artifact.sha256, 'Artefact digest mismatch. Execution refused.');
+    return rebuilt;
+  }
+  async function pipeline(dispatch, record, inspect, fault, log) {
+    const rebuilt = await rebuild(record, inspect, fault);
+    const expected = job(rebuilt);
+    ensure(rebuilt.route === 'pipeline' && Object.keys(dispatch).length === Object.keys(expected).length &&
+      Object.keys(expected).every(k => dispatch[k] === expected[k]), 'Runner rejected the dispatch');
+    await log('Runner rebuilt the approved plan, verified raw bytes and simulated a change-role OIDC exchange.');
+    return { rebuilt, route: { kind: 'pipeline', dispatch } };
   }
   // A disposable byte round trip exercises the acceptance contract only. This is
   // intentionally independent of the SG/Send transport, encryption and vault store.
@@ -673,8 +887,8 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
       const key = account + '/' + region;
       if (!states.has(key)) {
         const ready = account === 'twin-dev';
-        const current = ready ? { version: '17', artifact: await release('r17', region), memory: 512 } : null;
-        if (!states.has(key)) states.set(key, { account, region, ready, current, previous: null,
+        const current = ready ? { version: '17', artifact: release('r17', region), memory: 512 } : null;
+        states.set(key, { account, region, ready, current, previous: null, bucket: ready ? bucketFor(account, region) : null,
           serial: ready ? 17 : 0, revision: 0, busy: false });
       }
       return states.get(key);
@@ -690,33 +904,43 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
       return freeze(structuredClone(s));
     }
     async function prepare(account, region, selection) {
+      const ref = freeze({ selection: structuredClone(selection), account, region });
       const inventory = await inspect(account, region);
-      const prepared = await plan(inventory, selection);
-      issued.set(prepared, { selection: structuredClone(selection), account, region });
+      const prepared = await plan(inventory, ref.selection);
+      issued.set(prepared, ref);
       return prepared;
     }
     async function execute(prepared, approval, fault = 'none', log = async () => {}) {
       const ref = issued.get(prepared);
       ensure(ref && approval === prepared.id, 'A fresh approval for this exact plan is required');
       ensure(!prepared.blockers.length && prepared.action !== 'unchanged', 'Plan cannot run');
-      ensure(['none', 'digest', 'health', 'denied', 'dependency'].includes(fault), 'Unknown test scenario');
+      ensure(['none', 'digest', 'health', 'denied', 'dependency'].includes(fault) ||
+        (fault === 'dispatch' && prepared.route === 'pipeline'), 'Unknown test scenario');
       issued.delete(prepared);
+      const record = Object.freeze({ ...ref, id: approval });
       const s = await state(ref.account, ref.region);
       ensure(!s.busy && s.revision === prepared.inventoryRevision, 'Inventory changed. Review again.');
       s.busy = true;
       try {
-        ensure((await plan(s, ref.selection)).id === prepared.id, 'Plan changed');
-        const d = prepared.definition;
-        const payload = files[d.artifact.release] + (fault === 'digest' ? 'changed' : '');
-        ensure(await hash(payload) === d.artifact.sha256, 'Artefact digest mismatch. Execution refused.');
-        await log('Verified the pinned fixture and inventory revision.');
-        const route = await (prepared.route === 'direct' ? direct : pipeline)(prepared, log);
+        let route, rebuilt;
+        if (prepared.route === 'pipeline') {
+          const dispatch = job(prepared);
+          await log('Queued a simulated job for the approved plan digest.');
+          if (fault === 'dispatch') dispatch.region = regions.find(region => region !== dispatch.region);
+          ({ route, rebuilt } = await pipeline(dispatch, record, inspect, fault, log));
+        } else {
+          rebuilt = await rebuild(record, inspect, fault);
+          await log('Verified the pinned fixture and inventory revision.');
+          route = await direct(rebuilt, log);
+        }
         ensure(fault !== 'denied', 'Change role refused execution. No promotion.');
-        if (prepared.action !== 'rollback') s.serial++;
+        const d = rebuilt.definition;
+        if (rebuilt.action !== 'rollback') s.serial++;
         await log('Staged v' + d.version + '. Existing traffic stays on its current version.');
         smoke(fault);
         await log('Health and append limits passed. Disposable append and read-back matched in memory.');
         s.previous = s.current;
+        s.bucket = d.bucket;
         s.current = { artifact: d.artifact, memory: d.memory, version: d.version };
         return { route, version: d.version, status: 'promoted' };
       } finally {
@@ -724,156 +948,399 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
         s.busy = false;
       }
     }
-    async function observe(account, region, fault = 'none') {
+    async function observe(account, region, fault = 'none', profile = 'verify', version) {
+      ensure(['metadata', 'verify'].includes(profile), 'Unknown read profile');
       ensure(['none', 'errors', 'health', 'version'].includes(fault), 'Unknown observation');
-      const s = await inspect(account, region);
-      ensure(s.current, 'No serving version');
+      const s = await state(account, region);
+      const current = s.current;
+      ensure(current, 'No serving version');
+      ensure(version === undefined || version === current.version, 'Serving version changed. Review again.');
       // Exercise the platform parser. A real broker would project these fields before delivery.
-      const digest = s.current.artifact.sha256;
-      const code = btoa(String.fromCharCode(...digest.match(/../g).map(x => parseInt(x, 16))));
+      const code = SendBytes.hexToBase64(current.artifact.sha256);
+      const qualified = name + ':' + current.version;
       const api = root.LambdaApi(async req => {
-        ensure(req.region === region && req.method === 'GET' && req.url.endsWith('/' + name + '%3Aserving/configuration'), 'Unexpected request');
-        return Response.json({ FunctionName: name, Version: fault === 'version' ? '0' : s.current.version, Runtime: runtime, CodeSha256: code });
+        ensure(req.region === region && req.method === 'GET' &&
+          req.url.endsWith('/' + encodeURIComponent(qualified) + '/configuration'), 'Unexpected request');
+        return Response.json({ FunctionName: name, Version: fault === 'version' ? '0' : current.version, Runtime: runtime, CodeSha256: code });
       });
-      const fn = await api.function(region, name + ':serving');
-      return { account, region: fn.region, name: fn.name, runtime: fn.runtime, version: fn.version,
-        digest: [...atob(fn.codeSha256)].map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join(''),
-        stack: true, storage: true, health: fault === 'health' ? 'failed' : 'ok', limits: true, errors: fault === 'errors' ? 2 : 0 };
+      const fn = await api.function(region, qualified);
+      ensure(current === s.current, 'Serving version changed. Review again.');
+      const metadata = { account, region: fn.region, name: fn.name, runtime: fn.runtime, version: fn.version,
+        digest: SendBytes.base64ToHex(fn.codeSha256) };
+      if (profile === 'metadata') return metadata;
+      return { ...metadata, stack: true, storage: s.bucket === bucketFor(account, region),
+        health: fault === 'health' ? 'failed' : 'ok', limits: true, errors: fault === 'errors' ? 2 : 0 };
     }
     return { inspect, onboard, prepare, execute, observe };
   }
   root.SendDeployment = { createTwin, plan };
 })(globalThis);
 </script>
-  <script>// Offline simulation of a filtered, read-only verifier. The session label is public.
-// Object identity stands in for the broker's private ledger in this one page.
-// A real broker would have to authenticate both parties, prove session key possession,
-// validate the licence and current ledger, and use its own clock and AWS observations.
-(function (root) {
-  'use strict';
+  <p id="loading" class="shell">Use the portable HTML file for offline review or serve the source directory on localhost to load modules.</p>
+  <script>(() => {
+'use strict';
+// Offline extension to the platform request. Nothing here issues an AWS credential.
+const { SCHEMA, checkFormat, c2, c8 } = (() => {
+// PoC 0 of the Licence to Execute brief (Site__Agent__AWS 8005646, cl-2.aws.iam):
+// the request format (6.2) and the browser's checks C1 to C8 (6.3).
+// Pure functions: no network, no OAuth, no AWS. Runs in node 18+ and in a browser
+// (WebCrypto via globalThis.crypto). The caller fetches the request text, licence,
+// ledger and key file at their commits and passes them in.
 
-  const lifetime = 900_000;
-  const pending = new WeakMap();
-  const grants = new WeakMap();
-  const targets = ['account', 'region', 'name', 'version', 'digest', 'runtime'];
-  const metrics = ['stack', 'storage', 'health', 'limits', 'errors'];
+const SCHEMA = 'licence-to-execute/request/0.1';
+const DURATION_SECONDS = 900;      // brief 6.2: shortest AWS allows [to confirm, section 11 item 7]
+const MAX_REQUEST_LIFE_MS = 15 * 60 * 1000;
+const CLOCK_SKEW_MS = 2 * 60 * 1000;
 
-  function requireThat(ok, reason) {
-    if (!ok) throw new Error(reason);
+// Reads only in v1. Role -> actions the page allows in a session policy.
+// PoC values for cl-2.aws.iam to review; the real list comes with PoC 3.
+// Real accounts: only roles a reviewed template creates (cl-2.aws.iam gen 2 and cl-2.security gen 7, 8 Dec 2026:
+// an allowlist names only roles that exist and were reviewed; test/poc-allowlist.test.mjs checks each against the
+// platform template). PoC 6's first real call (Dinis Cruz, 8 Dec ~03:00 UTC: "List S3 bucket names"): names and
+// creation dates only, no contents and no secret-bearing fields.
+const DEFAULT_ALLOWLIST = {
+  'sws-aws-platform-read-s3-list': ['s3:ListAllMyBuckets'],
+};
+// The twin only (account label 'twin'): its demo role, which exists in the twin, never on a real account.
+const TWIN_ALLOWLIST = {
+  'sws-aws-platform-read-lambda': ['lambda:ListFunctions'],
+};
+
+// Where the page fetches from (cl-2.aws.iam's review of PoC 0, point 1): the licence and key
+// only from raw GitHub at a full 40-hex commit, in allowed repositories; the ledger only
+// from this fixed URL at dev head, never from the request.
+const RAW = 'https://raw.githubusercontent.com/SovereignWebsite/';
+const LICENCE_REPOS = ['Site__Agent__Licence-to-Operate'];
+const KEY_REPOS = ['Site__Agent__AWS'];
+const LEDGER_URL = RAW + 'Site__Agent__Licence-to-Operate/dev/site/factory/dinis-cruz/cl-2/licence-to-operate/ledger.json';
+
+function pinnedUrl(url, repos, pathRe) {
+  if (typeof url !== 'string' || !url.startsWith(RAW)) return false;
+  const m = url.slice(RAW.length).match(/^([\w.-]+)\/([0-9a-f]{40})\/(.+)$/);
+  return !!m && repos.includes(m[1]) && pathRe.test(m[3]) && !m[3].split('/').includes('..');
+}
+
+const REQUIRED = ['schema', 'agent', 'session', 'licence', 'key', 'key_signing_fingerprint',
+  'task', 'aws', 'request_id', 'created_at', 'expires_at'];
+const REQUIRED_AWS = ['account_label', 'role', 'region', 'session_policy', 'duration_seconds', 'role_session_name'];
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function parsedStrings(v, out = []) {
+  if (v === null || v === undefined) return out;
+  if (typeof v === 'object') { for (const [k, x] of Object.entries(v)) { out.push(k); parsedStrings(x, out); } }
+  else out.push(String(v));
+  return out;
+}
+
+const result = (id, ok, message, level = ok ? 'pass' : 'fail') => ({ id, ok, level, message });
+
+// F: the request's own format; nothing else is checked if it fails.
+function checkFormat(text) {
+  let req;
+  try { req = JSON.parse(text); } catch { return [result('F', false, 'request is not JSON'), null]; }
+  if (!req || typeof req !== 'object' || Array.isArray(req)) return [result('F', false, 'request is not an object'), null];
+  const missing = REQUIRED.filter(k => req[k] === undefined || req[k] === null || req[k] === '');
+  if (req.aws && typeof req.aws === 'object') missing.push(...REQUIRED_AWS.filter(k => req.aws[k] === undefined).map(k => 'aws.' + k));
+  if (missing.length) return [result('F', false, 'missing: ' + missing.join(', ')), null];
+  if (req.schema !== SCHEMA) return [result('F', false, `schema is not ${SCHEMA}`), null];
+  if (!/^[0-9a-f]{32}$/.test(req.request_id)) return [result('F', false, 'request_id is not 128-bit hex'), null];
+  // The agent's vault lane, when delivery is by QR (cl-2.security gen 7, Q1, Site__Agent__Security ba71490): the
+  // endpoint and vault id are part of the committed, hashed request, so a QR cannot pair this request with another
+  // lane. Only these two fields; the write-only append token stays outside the request.
+  if (req.lane !== undefined) {
+    const l = req.lane;
+    if (!l || typeof l !== 'object' || Array.isArray(l) || Object.keys(l).some(k => k !== 'endpoint' && k !== 'vault_id')
+      || l.endpoint !== 'https://dev.send.sgraph.ai' || !/^[a-z0-9]{6,32}$/.test(String(l.vault_id || '')))
+      return [result('F', false, 'lane is not { endpoint: https://dev.send.sgraph.ai, vault_id }'), null];
+  }
+  // Our rule: no AWS account id anywhere in a request (brief 6.2). Tested on the parsed
+  // keys and values, so JSON escapes cannot hide one (security review of PoC 0, point 1).
+  if (parsedStrings(req).some(v => /(^|[^0-9])[0-9]{12}([^0-9]|$)/.test(v))) return [result('F', false, 'request holds a 12-digit number (an AWS account id?)'), null];
+  // RoleSessionName: AWS pattern [\w+=,.@-]*, 2 to 64 characters [to confirm, section 11 item 7].
+  // No @ either, so an email can never reach CloudTrail (security guidance).
+  if (typeof req.aws.role_session_name !== 'string' || !/^[\w+=,.-]{2,64}$/.test(req.aws.role_session_name)) return [result('F', false, 'role_session_name does not match [\\w+=,.-]{2,64}'), null];
+  // CloudTrail shows the session name: it must be the agent's own (iam review, point 2).
+  // Unique per grant, so one grant can be revoked alone (a deny on aws:userid = role-id:session name): the agent name
+  // before the @, a dot, and the first 8 hex of request_id (Dinis Cruz, 8 Dec 2026: "yes, use unique session names per grant").
+  if (req.aws.role_session_name !== String(req.agent).split('@')[0] + '.' + req.request_id.slice(0, 8)) return [result('F', false, 'role_session_name is not the agent name and the first 8 hex of request_id'), null];
+  return [result('F', true, 'format ' + SCHEMA), req];
+}
+
+function c1(hash, h) {
+  return /^[0-9a-f]{64}$/.test(h || '') && hash === h
+    ? result('C1', true, 'request hash matches the link')
+    : result('C1', false, 'request hash does not match the link: the request was changed');
+}
+
+function c2(req, now) {
+  const created = Date.parse(req.created_at), expires = Date.parse(req.expires_at);
+  if (Number.isNaN(created) || Number.isNaN(expires)) return result('C2', false, 'created_at or expires_at is not a time');
+  if (created > now + CLOCK_SKEW_MS) return result('C2', false, 'created_at is in the future');
+  if (expires <= now) return result('C2', false, 'request has expired');
+  if (expires <= created || expires - created > MAX_REQUEST_LIFE_MS) return result('C2', false, 'request lives longer than 15 minutes');
+  return result('C2', true, 'request is live, under 15 minutes');
+}
+
+function c3(req, licence) {
+  if (!pinnedUrl(req.licence, LICENCE_REPOS, /^site\/factory\/[\w./-]+\/licence\.json$/))
+    return result('C3', false, 'licence URL is not raw GitHub in an allowed repository at a full commit');
+  if (!licence) return result('C3', false, 'no licence fetched');
+  if (licence.agent !== req.agent) return result('C3', false, 'licence is for another agent');
+  if (licence.session !== req.session) return result('C3', false, 'licence is for another session');
+  if (licence.state !== 'issued' || licence.result !== 'licensed') return result('C3', false, `licence state is ${licence.state}/${licence.result}`);
+  return result('C3', true, `licence issued to ${licence.agent} gen ${licence.generation}`);
+}
+
+function c4(licence, ledger) {
+  if (!ledger) return result('C4', false, 'no ledger fetched');
+  if (ledger.halt !== null) return result('C4', false, 'ledger halt is set: all licences halted');
+  const entry = (ledger.licences || []).find(l => licence && l.agent === licence.agent
+    && l.generation === licence.generation && l.session === licence.session);
+  if (!entry) return result('C4', false, 'licence not in the ledger');
+  if (entry.state !== 'issued') return result('C4', false, `ledger says ${entry.state}`);
+  return result('C4', true, 'ledger: issued, no halt');
+}
+
+function c5(req, key) {
+  if (!pinnedUrl(req.key, KEY_REPOS, /^site\/keys\/[\w.-]+\.json$/))
+    return result('C5', false, 'key URL is not raw GitHub in an allowed repository at a full commit');
+  if (!key) return result('C5', false, 'no key file fetched');
+  if (key.agent !== req.agent) return result('C5', false, 'key file is for another agent');
+  if (key.status !== 'active') return result('C5', false, `key status is ${key.status}`);
+  if (key.session !== req.session) return result('C5', false, 'key file is for another session');
+  if (key.signing_fingerprint !== req.key_signing_fingerprint) return result('C5', false, 'key fingerprint differs from the request');
+  return result('C5', true, `key ${key.signing_fingerprint} active`);
+}
+
+// C5k: the key is the one the licence names, bound by place (cl-2.aws.iam, cl-2.security gen 4 2ff128e): the
+// request's key URL must be agent_key.repository at agent_key.commit and agent_key.file (licences carry agent_key from
+// Site__Agent__Licence-to-Operate 122a639), so C5k and C6 cover the same bytes. The fingerprint fields are not compared:
+// a key file declares them about itself. strict (the grant page): a licence without agent_key fails; else a warning.
+function c5k(licence, key, req, { strict = false } = {}) {
+  const ak = licence && licence.agent_key;
+  if (!ak) return strict ? result('C5k', false, 'the licence does not name its key (agent_key): re-issue it')
+    : result('C5k', true, 'the licence does not name its key (issued before agent_key); key not bound to the licence', 'warn');
+  const want = 'https://raw.githubusercontent.com/' + ak.repository + '/' + ak.commit + '/' + ak.file;
+  if (!req || req.key !== want) return result('C5k', false, 'the request points at another key than the licence names');
+  return result('C5k', true, 'key is the one the licence names (same file, same commit)');
+}
+
+// Account labels the page knows (cl-2.aws.iam): never free text; resolved by the page's own config, never the request.
+const ACCOUNT_LABELS = ['twin'];
+function c7a(req, labels = ACCOUNT_LABELS) {
+  return labels.includes(req.aws.account_label) ? result('C7a', true, 'account "' + req.aws.account_label + '" is one this page knows')
+    : result('C7a', false, 'unknown account label "' + req.aws.account_label + '"');
+}
+
+// C6 (sshsig over the key's commit) is built in PoC 3; until then a warning, not a pass.
+function c6() {
+  return result('C6', true, 'key commit signature not checked in the browser yet (PoC 3); relying on the repository Signers check', 'warn');
+}
+
+function c7(req, allowlist = req && req.aws && req.aws.account_label === 'twin' ? TWIN_ALLOWLIST : DEFAULT_ALLOWLIST) {
+  // Own keys only: 'constructor' or '__proto__' must not reach the prototype (security, point 2).
+  const allowed = Object.hasOwn(allowlist, req.aws.role) ? allowlist[req.aws.role] : null;
+  if (!Array.isArray(allowed)) return result('C7', false, `role ${req.aws.role} is not on the allowlist`);
+  const p = req.aws.session_policy;
+  if (!p || p.Version !== '2012-10-17' || !Array.isArray(p.Statement) || !p.Statement.length)
+    return result('C7', false, 'session policy is not a 2012-10-17 policy with statements');
+  // AWS: the session policy's plaintext may be at most 2,048 characters (brief 11a, Site__Agent__AWS 66e3334).
+  if (JSON.stringify(p).length > 2048) return result('C7', false, 'session policy is longer than 2,048 characters');
+  for (const s of p.Statement) {
+    if (!s || typeof s !== 'object' || Array.isArray(s)) return result('C7', false, 'session policy has a statement that is not an object');
+    const keys = Object.keys(s).filter(k => !['Sid', 'Effect', 'Action', 'Resource'].includes(k));
+    if (keys.length) return result('C7', false, 'session policy uses ' + keys.join(', ') + ' (only Sid, Effect, Action, Resource in v1)');
+    if (s.Effect !== 'Allow') return result('C7', false, 'session policy has a statement that is not Allow');
+    if (s.Resource === undefined) return result('C7', false, 'session policy statement has no Resource');
+    const actions = Array.isArray(s.Action) ? s.Action : [s.Action];
+    if (!actions.length) return result('C7', false, 'session policy statement has no actions');
+    const bad = actions.filter(a => typeof a !== 'string' || !allowed.includes(a));
+    if (bad.length) return result('C7', false, 'actions not allowed for this role: ' + bad.join(', '));
+  }
+  return result('C7', true, 'role and session policy within the read allowlist');
+}
+
+function c8(req) {
+  return req.aws.duration_seconds === DURATION_SECONDS
+    ? result('C8', true, `duration ${DURATION_SECONDS} s`)
+    : result('C8', false, `duration must be ${DURATION_SECONDS} s`);
+}
+
+// All checks, in order; ok only if none fails. The page shows every line, then the
+// request in plain words, and only then the sign-in button.
+async function checkRequest({ text, h, licence, ledger, key, now = Date.now(), allowlist }) {
+  // Any throw is a fail for that check, never a pass (security, point 2).
+  const safe = (id, f) => { try { return f(); } catch (e) { return result(id, false, 'check threw: ' + (e && e.message)); } };
+  const [format, req] = (() => { try { return checkFormat(text); } catch (e) { return [result('F', false, 'format threw'), null]; } })();
+  const checks = [c1(await sha256Hex(String(text)), h), format];
+  if (req) checks.push(safe('C2', () => c2(req, now)), safe('C3', () => c3(req, licence)), safe('C4', () => c4(licence, ledger)),
+    safe('C5', () => c5(req, key)), c6(), safe('C7', () => c7(req, allowlist || undefined)), safe('C8', () => c8(req)));
+  return { ok: checks.every(c => c.ok), checks, request: req };
+}
+
+return { SCHEMA, checkFormat, c2, c8 };
+})();
+const { SendBytes: bytes, crypto } = globalThis;
+const lifetime = 900_000;
+const sessions = new WeakMap(), pending = new WeakMap(), grants = new WeakMap();
+const algorithm = { name: 'ECDSA', hash: 'SHA-256' };
+const scope = ['account', 'region', 'name'];
+const targets = scope.concat('version', 'digest', 'runtime');
+const metrics = ['stack', 'storage', 'health', 'limits', 'errors'];
+const freeze = Object.freeze;
+
+function requireThat(ok, reason) {
+  if (!ok) throw new Error(reason);
+}
+function id() {
+  // The existing format check refuses 12-digit runs even in otherwise random fields.
+  let value;
+  do { value = bytes.toHex(crypto.getRandomValues(new Uint8Array(16))); } while (/\d{12}/.test(value));
+  return value;
+}
+function clock(now) {
+  requireThat(Number.isSafeInteger(now) && now >= 0 && now <= 8.64e15 - lifetime, 'Invalid clock');
+  return new Date(now).toISOString();
+}
+function fields(input, names) {
+  requireThat(input && typeof input === 'object' && Object.getPrototypeOf(input) === Object.prototype
+    && Reflect.ownKeys(input).length === names.length, 'Unexpected record shape');
+  const result = {};
+  for (const name of names) {
+    const field = Object.getOwnPropertyDescriptor(input, name);
+    requireThat(field && Object.hasOwn(field, 'value'), 'Expected a data field');
+    result[name] = field.value;
+  }
+  return result;
+}
+function normalDigest(hex) {
+  requireThat(typeof hex === 'string' && /^[0-9a-f]{64}$/i.test(hex), 'Invalid code digest');
+  return hex.toLowerCase();
+}
+
+// The twin creates isolated handles. A real verifier resolves a reviewed session
+// key from a pinned licence and a current registry, never from a caller's JSON.
+async function openSession(kind) {
+  requireThat(['claude', 'chatgpt'].includes(kind), 'Unknown simulated agent');
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+  const fp = await bytes.sha256(await crypto.subtle.exportKey('spki', pair.publicKey));
+  const handle = freeze({
+    agent: kind === 'chatgpt' ? 'cg-1.aws.conductor@dinis' : 'cl-2.aws.dev@dinis',
+    session: 'fixture-' + id(), fingerprint: 'sha256:' + fp.match(/.{8}/g).join(':'),
+    prove: grant => crypto.subtle.sign(algorithm, pair.privateKey, bytes.canonical('send-lab/read-once/0.2', grant))
+  });
+  sessions.set(handle, pair.publicKey);
+  return handle;
+}
+
+function request(input, session, profile, now) {
+  requireThat(sessions.has(session), 'Unknown session handle');
+  requireThat(['inventory', 'metadata', 'verify'].includes(profile), 'Unknown read profile');
+  const discovery = profile === 'inventory';
+  const target = fields(input, discovery ? scope : targets);
+  const { account, region, name, version, runtime } = target;
+  requireThat(['twin-new', 'twin-dev'].includes(account)
+    && ['eu-west-2', 'eu-west-1', 'us-east-1'].includes(region) && name === 'sg-send-user--dev',
+    'Unsupported twin target');
+  if (!discovery) {
+    requireThat(runtime === 'python3.13' && typeof version === 'string' && /^[1-9][0-9]{0,9}$/.test(version),
+      'Unsupported twin version');
+    target.digest = normalDigest(target.digest);
+  }
+  const base = account + '/' + region + '/';
+  const fn = base + 'function/' + name + (discovery ? '' : ':' + version);
+  const operations = discovery ? ['Match approved name and compare regional counts'] : ['Read version, runtime and code digest'];
+  const resources = [fn];
+  if (profile === 'verify') {
+    operations.push('Check stack status', 'Check storage binding', 'GET /api/info/health',
+      'GET /api/vault/append/limits', 'Read aggregate error count');
+    resources.push(base + 'stack/sws-send-dev', base + 'binding/sws-send-dev/vault',
+      fn + '/api/info/health', fn + '/api/vault/append/limits', fn + '/metrics/errors');
   }
 
-  function id() {
-    const random = root.crypto.getRandomValues(new Uint8Array(16));
-    return Array.from(random, b => b.toString(16).padStart(2, '0')).join('');
+  // Deliberately non-redeemable fixture references, role, operation and resource.
+  // Never pass this simulated policy to STS or widen the real page's allowlist.
+  const rid = id();
+  const statement = freeze({ Effect: 'Allow', Action: 'fixture:' + profile, Resource: fn });
+  const req = freeze({
+    schema: SCHEMA, simulated: true, request_id: rid, agent: session.agent, session: session.session,
+    licence: 'fixture:unlicensed', key: 'fixture:ephemeral', key_signing_fingerprint: session.fingerprint,
+    task: 'SG/Send User Lambda inspection rehearsal', profile, target: freeze(target),
+    purpose: discovery ? 'Discover one approved name and check coverage' :
+      profile === 'metadata' ? 'Compare published function metadata' : 'Verify the release and its health',
+    operations: freeze(operations), resources: freeze(resources),
+    aws: freeze({ account_label: account, region, role: 'fixture-filtered-read', duration_seconds: lifetime / 1000,
+      role_session_name: session.agent.split('@')[0] + '.' + rid.slice(0, 8),
+      session_policy: freeze({ Version: '2012-10-17', Statement: freeze([statement]) }) }),
+    created_at: clock(now), expires_at: clock(now + lifetime)
+  });
+  const [format] = checkFormat(JSON.stringify(req));
+  requireThat(format.ok && c2(req, now).ok && c8(req).ok, 'Platform request format or time refused');
+  pending.set(req, { created: now, key: sessions.get(session) });
+  return req;
+}
+
+function decide(req, approved, now) {
+  const issuance = pending.get(req);
+  requireThat(issuance, 'Unknown or already decided request');
+  requireThat(typeof approved === 'boolean', 'Explicit decision required');
+  const decided = clock(now);
+  requireThat(now >= issuance.created, 'Decision before request');
+  pending.delete(req);
+  requireThat(c2(req, now).ok, 'Request expired');
+  const grant = freeze({
+    simulated: true, request: req, approved, challenge: id(), decided_at: decided,
+    expires_at: approved ? clock(now + lifetime) : decided
+  });
+  grants.set(grant, { key: issuance.key, state: approved ? 'active' : 'rejected', last: now, end: now + lifetime });
+  return grant;
+}
+function status(grant, now) {
+  const entry = grants.get(grant);
+  requireThat(entry, 'Unknown grant');
+  clock(now);
+  if (entry.state !== 'active') return entry.state;
+  requireThat(now >= entry.last, 'Clock moved backwards');
+  entry.last = now;
+  if (now >= entry.end) entry.state = 'expired';
+  return entry.state;
+}
+function revoke(grant, now) {
+  requireThat(status(grant, now) === 'active', 'Only active grants can be stopped');
+  const entry = grants.get(grant);
+  entry.state = 'revoked';
+  const stopped = freeze({ ...grant, revoked_at: clock(now) });
+  grants.set(stopped, entry);
+  return stopped;
+}
+
+function compare(req, observed) {
+  const expected = req.target;
+  const checks = [];
+  function check(name, ok, detail, failure = 'Expected result missing or different') {
+    checks.push(freeze({ name, ok, detail: ok ? detail : failure }));
   }
-
-  function clock(now) {
-    requireThat(Number.isSafeInteger(now) && now >= 0 && now <= 8.64e15 - lifetime, 'Invalid clock');
-    return new Date(now).toISOString();
-  }
-
-  // Accept only the twin's small data records. Never copy a raw Lambda, log or HTTP response.
-  function fields(input, names) {
-    requireThat(input && typeof input === 'object' && Object.getPrototypeOf(input) === Object.prototype
-      && Reflect.ownKeys(input).length === names.length, 'Unexpected record shape');
-    const result = {};
-    for (const name of names) {
-      const field = Object.getOwnPropertyDescriptor(input, name);
-      requireThat(field && Object.hasOwn(field, 'value'), 'Expected a data field');
-      result[name] = field.value;
-    }
-    return Object.freeze(result);
-  }
-
-  function request(input, agent, profile, now) {
-    const target = fields(input, targets);
-    const { account, region, name, version, digest, runtime } = target;
-    requireThat(['twin-new', 'twin-dev'].includes(account)
-      && ['eu-west-2', 'eu-west-1', 'us-east-1'].includes(region)
-      && name === 'sg-send-user--dev' && runtime === 'python3.13'
-      && typeof version === 'string' && /^[1-9][0-9]{0,9}$/.test(version)
-      && typeof digest === 'string' && /^[0-9a-f]{64}$/i.test(digest), 'Unsupported twin target');
-    requireThat(['claude', 'chatgpt'].includes(agent), 'Unknown simulated agent');
-    requireThat(['metadata', 'verify'].includes(profile), 'Unknown read profile');
-
-    const base = account + '/' + region + '/';
-    const fn = base + 'function/' + name + ':' + version;
-    const operations = ['Read version, runtime and code digest'];
-    const resources = [fn];
-    if (profile === 'verify') {
-      operations.push('Check stack status', 'Check storage binding', 'GET /api/info/health',
-        'GET /api/vault/append/limits', 'Read aggregate error count');
-      resources.push(base + 'stack/sws-send-dev', base + 'binding/sws-send-dev/vault',
-        fn + '/api/info/health', fn + '/api/vault/append/limits', fn + '/metrics/errors');
-    }
-
-    // Deliberately incompatible with licence-to-execute/request/0.1.
-    const req = Object.freeze({
-      schema: 'send-lab/request/0.1', simulated: true, request_id: id(),
-      agent: agent === 'chatgpt' ? 'cg-1.aws.qa@dinis' : 'cl-8.aws.lambda@dinis',
-      session: agent + '-' + id(), profile, target,
-      task: 'SG/Send User Lambda deployment rehearsal',
-      purpose: profile === 'metadata' ? 'Compare published function metadata' : 'Verify the release and its health',
-      operations: Object.freeze(operations), resources: Object.freeze(resources),
-      duration_seconds: lifetime / 1000, created_at: clock(now), expires_at: clock(now + lifetime)
-    });
-    pending.set(req, now);
-    return req;
-  }
-
-  function decide(req, approved, now) {
-    requireThat(pending.has(req), 'Unknown or already decided request');
-    requireThat(typeof approved === 'boolean', 'Explicit decision required');
-    const decided = clock(now);
-    const created = pending.get(req);
-    requireThat(now >= created, 'Decision before request');
-    pending.delete(req);
-    requireThat(now < created + lifetime, 'Request expired');
-    const grant = Object.freeze({
-      simulated: true, request: req, approved, decided_at: decided,
-      expires_at: approved ? clock(now + lifetime) : decided
-    });
-    grants.set(grant, { state: approved ? 'active' : 'rejected', last: now, end: now + lifetime });
-    return grant;
-  }
-
-  function status(grant, now) {
-    const entry = grants.get(grant);
-    requireThat(entry, 'Unknown grant');
-    clock(now);
-    if (entry.state !== 'active') return entry.state;
-    requireThat(now >= entry.last, 'Clock moved backwards');
-    entry.last = now;
-    if (now >= entry.end) entry.state = 'expired';
-    return entry.state;
-  }
-
-  function revoke(grant, now) {
-    requireThat(status(grant, now) === 'active', 'Only active grants can be stopped');
-    const entry = grants.get(grant);
-    entry.state = 'revoked';
-    const stopped = Object.freeze({ ...grant, revoked_at: clock(now) });
-    grants.set(stopped, entry); // Existing handles stop too.
-    return stopped;
-  }
-
-  function verify(grant, session, observed, now) {
-    requireThat(status(grant, now) === 'active', 'Grant is inactive');
-    const req = grant.request;
-    requireThat(session === req.session, 'Wrong session');
-    const expected = req.target;
-    const actual = fields(observed, targets.concat(metrics));
-    requireThat(['account', 'region', 'name'].every(k => actual[k] === expected[k]), 'Outside the approved scope');
-
-    // Only fixed labels and already approved values may cross this boundary.
-    const checks = [];
-    function check(name, ok, detail) {
-      checks.push(Object.freeze({ name, ok, detail: ok ? detail : 'Expected result missing or different' }));
-    }
+  if (req.profile === 'inventory') {
+    const v = fields(observed, ['account', 'region', 'names', 'matched', 'total', 'complete']);
+    requireThat(v.account === expected.account && v.region === expected.region && Array.isArray(v.names)
+      && (v.names.length === 0 || (v.names.length === 1 && v.names[0] === expected.name))
+      && Number.isSafeInteger(v.total) && v.total >= 0 && Number.isSafeInteger(v.matched) && v.matched >= v.names.length
+      && v.complete === (v.total === v.matched), 'Invalid regional projection');
+    const counts = v.matched + ' discovered / ' + v.total + ' reported';
+    check('Approved name', v.names.length === 1, expected.name, 'No match in this inventory');
+    check('Regional counts', v.complete, counts, counts + '. Coverage gap. Reconcile before relying on this result.');
+  } else {
+    const actual = fields(observed, req.profile === 'metadata' ? targets : targets.concat(metrics));
+    requireThat(scope.every(k => actual[k] === expected[k]), 'Outside the approved scope');
     check('Function', true, expected.name);
     check('Version', actual.version === expected.version, expected.version);
     check('Runtime', actual.runtime === expected.runtime, expected.runtime);
-    check('Code digest', actual.digest === expected.digest, 'SHA-256 matches');
+    check('Code digest', normalDigest(actual.digest) === expected.digest, 'SHA-256 matches');
     if (req.profile === 'verify') {
       check('Stack', actual.stack === true, 'Ready');
       check('Storage', actual.storage === true, 'Binding present');
@@ -881,20 +1348,39 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
       check('Append limits', actual.limits === true, 'Limits response validated');
       check('Lambda errors', actual.errors === 0, 'Zero in the sample window');
     }
-    return Object.freeze({
-      schema: 'send-lab/evidence/0.1', simulated: true,
-      request_id: req.request_id, agent: req.agent, session, profile: req.profile,
-      target: expected, checked_at: clock(now), expires_at: grant.expires_at,
-      ok: checks.every(c => c.ok), checks: Object.freeze(checks)
-    });
   }
+  return freeze(checks);
+}
 
-  root.SendVerifier = Object.freeze({ request, decide, status, verify, revoke });
-})(globalThis);
-</script>
-  <script>// Presentation and local clock. Deployment and verifier have no DOM dependency.
+async function verify(grant, proof, read, now) {
+  requireThat(status(grant, now()) === 'active', 'Grant is inactive');
+  const entry = grants.get(grant);
+  requireThat(typeof read === 'function' && proof instanceof ArrayBuffer && proof.byteLength === 64 &&
+    await crypto.subtle.verify(algorithm, entry.key, proof, bytes.canonical('send-lab/read-once/0.2', grant)),
+    'Session key proof failed');
+  // No await between check and claim. A failed read still spends the grant.
+  // This is atomic only in this one JS context. A shared service needs durable CAS.
+  requireThat(status(grant, now()) === 'active', 'Grant is inactive');
+  entry.state = 'consumed';
+  const req = grant.request;
+  const checks = compare(req, await read(req.target, req.profile));
+  const finished = now();
+  requireThat(finished >= entry.last && finished < entry.end, 'Result outside approval window');
+  return freeze({
+    schema: 'send-lab/evidence/0.2', simulated: true,
+    request_id: req.request_id, agent: req.agent, session: req.session, profile: req.profile,
+    target: req.target, checked_at: clock(finished), expires_at: grant.expires_at,
+    ok: checks.every(c => c.ok), checks
+  });
+}
+globalThis.SendVerifier = freeze({ openSession, request, decide, status, verify, revoke });
+
+})();
+// Presentation and local clock. Deployment and verifier have no DOM dependency.
+
 (function () {
   'use strict';
+  document.getElementById('loading').hidden = true;
   const twin = SendDeployment.createTwin();
   const $ = id => document.getElementById(id);
   const value = id => $(id).value;
@@ -910,7 +1396,7 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   const journal = [];
   const exports = { simulated: true, events: journal, plans: [], requests: [], reports: [] };
   let owner = false, running = false, offset = 0, sequence = 0;
-  let plan, inventory, request, grant, target, busy = false;
+  let plan, inventory, request, grant, target, session, signer, busy = false, opening = false;
   const now = () => Date.now() + offset;
   const scope = () => [value('account'), value('region')];
   const status = () => grant && SendVerifier.status(grant, now());
@@ -961,7 +1447,7 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
       SendVerifier.revoke(grant, now());
       event('Stopped ' + grant.request.request_id + ' before replanning.', target.account + '/' + target.region);
     }
-    grant = request = undefined;
+    session = grant = request = undefined;
     $('report').replaceChildren();
   }
   function displayInventory() {
@@ -970,9 +1456,9 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     put('alias', current ? 'Serving v' + current.version : 'No alias');
     target = current && { account, region, name: 'sg-send-user--dev', version: current.version,
       digest: current.artifact.sha256, runtime: 'python3.13' };
-    put('inventory', !ready ? 'Missing roles, regional artefacts and a private Admin dependency.' :
+    put('inventory', !ready ? 'Missing setup roles and regional artefacts.' :
       (current ? current.artifact.release + ' · ' + current.memory + ' MB · Healthy fixture' : 'No stack yet') +
-      '   /   Roles, regional builds and private Admin fixture ready.');
+      '   /   Role and build fixtures ready.');
   }
   async function refresh(rollback = false) {
     if (running) return;
@@ -983,6 +1469,8 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     $('accessTab').disabled = true;
     const [account, region] = scope();
     const route = document.querySelector('input[name="route"]:checked').value;
+    $('dispatchFault').disabled = route !== 'pipeline';
+    if (route !== 'pipeline' && value('fault') === 'dispatch') $('fault').value = 'none';
     const selected = { release: value('release'), memory: +value('memory'), route, rollback };
     const snapshot = await twin.inspect(account, region);
     const result = await twin.prepare(account, region, selected);
@@ -995,7 +1483,7 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     put('method', route === 'direct' ? 'Local SigV4' : 'OIDC fixture');
     put('checksum', 'SHA-256  ' + plan.id.slice(0, 12));
     put('planTitle', ({ install: 'Fresh installation', update: 'Update release', unchanged: 'Already current', rollback: 'Rollback preview' })[plan.action]);
-    put('scope', [d.name, d.artifact.release, d.memory + ' MB', d.runtime, d.architecture, 'IAM-only URL'].join(' · '));
+    put('scope', [d.name, d.artifact.release, d.memory + ' MB', d.runtime, d.architecture, 'IAM-only URL', d.bucket].join(' · '));
     $('changes').replaceChildren();
     if (inventory.current) row('changes', 'Serving alias', 'v' + inventory.current.version + ' → v' + d.version);
     for (const item of plan.changes) row('changes', item.action, item.logicalId + '  ·  ' + item.type, 'good');
@@ -1016,7 +1504,8 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     put('gate', hint + (plan.blockers.join(' ') || (plan.action === 'unchanged' ?
       'No changes. Select a different build or review agent access.' :
       (rollback ? 'Restore the last healthy version. Stored data stays in place.' :
-        'Approval covers only this plan. The private Admin service is a prerequisite.'))));
+        'Approval covers this User Lambda plan only. Each region keeps its own bucket.'))));
+    if (!$('access').hidden) renderAccess();
     event('Inspected ' + plan.action + ' plan ' + plan.id.slice(0, 12) + ' via ' + route + '.');
   }
   async function run() {
@@ -1061,16 +1550,23 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     const pending = request && !grant && now() < Date.parse(request.expires_at);
     const active = state === 'active';
     put('grantState', state || (request ? (pending ? 'Pending' : 'Expired') : 'No grant'));
-    put('accessTarget', target ? [target.account, target.region, target.name + ':v' + target.version].join(' / ') : 'No serving version here.');
-    $('request').disabled = !target || active || !!pending;
-    $('agent').disabled = $('profile').disabled = active || !!pending;
+    const profile = value('profile');
+    const discovery = profile === 'inventory';
+    const selected = scope().concat(discovery ? 'sg-send-user--dev' : target ? target.name + ':v' + target.version : 'No serving version');
+    put('accessTarget', selected.join(' / '));
+    $('request').disabled = !inventory || (!target && !discovery) || active || !!pending || opening;
+    $('agent').disabled = $('profile').disabled = active || !!pending || opening;
+    show('preview', !request);
+    put('projection', discovery ? 'Approved name and regional counts only. A mismatch flags incomplete coverage. Tags stay behind the filter.' :
+      profile === 'metadata' ? 'Compare version, runtime and code digest for one published version.' :
+        'Check version, runtime, digest, stack, storage, health, append limits and aggregate errors.');
     show('decision', !!pending);
     show('active', active);
     show('raw', !!request);
     $('allow').disabled = $('deny').disabled = !owner;
     $('rights').replaceChildren();
     if (!request) {
-      put('instruction', target ? 'Create a request to inspect the exact permissions before deciding.' :
+      put('instruction', target || discovery ? 'Create a request to inspect the exact permissions before deciding.' :
         'Deploy a release first or select the existing development account.');
       return;
     }
@@ -1078,11 +1574,13 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
       'No access to raw logs, environment variables, customer data or vault contents.');
     row('rights', 'Agent', request.agent);
     row('rights', 'Session', request.session);
-    row('rights', 'Duration', '900 seconds from approval');
+    row('rights', 'Session key', request.key_signing_fingerprint);
+    row('rights', 'Limit', 'One use within 900 seconds of approval');
     request.operations.forEach((op, i) => row('rights', op, request.resources[i]));
     put('requestJson', json(request));
     $('drift').querySelectorAll('option').forEach(option => {
-      option.disabled = request.profile === 'metadata' && ['health', 'errors'].includes(option.value);
+      option.disabled = option.value !== 'none' && (request.profile === 'inventory' ? option.value !== 'gap' :
+        option.value === 'gap' || (request.profile === 'metadata' && option.value !== 'version'));
     });
     if (active) updateClock();
   }
@@ -1103,11 +1601,28 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   }
   async function verify() {
     const issued = grant;
-    const observed = await twin.observe(...scope(), value('drift'));
-    const report = SendVerifier.verify(issued, issued.request.session, observed, now());
+    if (!issued || $('verify').disabled) return;
+    const drift = value('drift');
+    $('verify').disabled = true;
+    let report;
+    try {
+      const proof = await session.prove(issued);
+      report = await SendVerifier.verify(issued, proof, async (approved, profile) => {
+        const { account, region, version } = approved;
+        if (profile === 'inventory') {
+          const state = await twin.inspect(account, region);
+          return SendInventory.fixture(account, region, !!state.current, drift);
+        }
+        return twin.observe(account, region, drift, profile, version);
+      }, now);
+    } finally {
+      $('verify').disabled = false;
+      if (grant === issued) renderAccess();
+    }
+    if (grant !== issued) return;
     exports.reports.push(report);
     const heading = report.ok ? 'Checks passed' : 'Review required';
-    event(heading + ' for ' + report.request_id + '.');
+    event(heading + ' for ' + report.request_id + '. One use consumed.');
     $('report').replaceChildren(el('h3', heading));
     for (const check of report.checks) row('report', (check.ok ? 'Pass · ' : 'Fail · ') + check.name, check.detail, check.ok ? 'good' : 'bad');
     const button = el('button', 'View evidence', 'outline');
@@ -1134,7 +1649,7 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   on('accessTab', () => panel('access'));
   on('recordTab', () => panel('record'));
   on('return', () => panel('deployment'));
-  on('next', () => panel('access'));
+  on('next', () => { $('profile').value = 'verify'; panel('access'); });
   on('again', () => refresh());
   on('inspect', () => refresh());
   on('onboard', async () => {
@@ -1150,14 +1665,25 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
   on('approve', run);
   for (const id of ['account', 'region', 'release', 'memory', 'fault']) on(id, () => refresh(), 'change');
   for (const input of document.querySelectorAll('[name=route]')) input.addEventListener('change', () => refresh().catch(e => note(e.message)));
-  on('request', () => {
-    $('report').replaceChildren();
+  for (const id of ['profile', 'agent']) on(id, () => { clearAccess(); renderAccess(); }, 'change');
+  on('request', async () => {
+    if (opening || running) return;
+    const tick = sequence;
+    const profile = value('profile');
+    const [account, region] = scope();
+    const chosen = profile === 'inventory' ? { account, region, name: 'sg-send-user--dev' } : target;
+    clearAccess();
     $('drift').value = 'none';
-    grant = undefined;
-    request = SendVerifier.request(target, value('agent'), value('profile'), now());
-    exports.requests.push(request);
-    event('Requested ' + request.profile + ' by ' + request.session + ' · ' + request.request_id);
+    opening = true;
     renderAccess();
+    try {
+      const fresh = await SendVerifier.openSession(value('agent'));
+      if (tick !== sequence || running) return;
+      session = fresh;
+      request = SendVerifier.request(chosen, session, profile, now());
+      exports.requests.push(request);
+      event('Requested ' + request.profile + ' by ' + request.session + ' · ' + request.request_id);
+    } finally { opening = false; renderAccess(); }
   });
   on('allow', () => decide(true));
   on('deny', () => decide(false));
@@ -1168,7 +1694,12 @@ footer {padding:24px 0;color:var(--muted);font-size:14px}
     renderAccess();
   });
   on('expire', () => { offset += 900000; updateClock(); });
-  on('save', () => save('evidence', exports));
+  SendReceipt.create().then(key => {
+    signer = key;
+    put('pin', key.pin);
+    $('save').disabled = false;
+  }).catch(() => note('Could not initialise the disposable receipt key.'));
+  on('save', async () => save('evidence', await signer.seal(exports)));
   on('savePlan', () => save('plan', plan));
   on('saveRequest', () => save('request', request));
   setInterval(updateClock, 500);

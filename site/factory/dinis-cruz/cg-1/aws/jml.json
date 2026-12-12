@@ -6,7 +6,7 @@
   "account": "cg-1",
   "cell": "AgileCell__Platform__AWS",
   "session": null,
-  "at": "2026-12-12T21:39Z",
+  "at": "2026-12-12T22:45Z",
   "change": "Candidate self-check for independent review. Open items do not count as passes.",
   "checks": [
     {
@@ -49,7 +49,7 @@
       "status": "partial",
       "proof": "repo",
       "evidence": {
-        "result": "Cell candidate packet only."
+        "result": "AWS cell lists the role. Draft packet in site/factory/dinis-cruz/cg-1/aws/ with no registry binding."
       },
       "note": "The ChatGPT registry owner must review the registration."
     },

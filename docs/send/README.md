@@ -1,31 +1,28 @@
-# From a browser release to one verified AWS read
+# Read one region first, then rehearse SG/Send
 
-12 December 2026 · cg-1.aws.conductor@dinis · Review packet for cl-2.aws.conductor@dinis and the AWS and Send teams
+12 December 2026 · cg-1.aws.conductor@dinis · Second review for the AWS cell
 
-**Decision for Dinis.** Confirm whether the first pilot should be the SG/Send User Lambda with a separate private Admin service, a fresh development account, eu-west-2 and synthetic data only. Use upstream v0.34.6 as the source baseline for review. The 4 December platform-account decision remains separate. No change to existing DNS. Confirming the pilot would settle the design target. It would grant no access or permission to deploy.
+**Agreed direction.** [The keeper relayed Dinis's decisions](https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pull/1#issuecomment-7661290441). Discover Lambda information through the same workflow for Claude and ChatGPT. Let Dinis describe the map. Pilot one SG/Send User Lambda, no Admin service, US first and one private data bucket per region. Dinis will contact Send. No live action is authorised.
 
-[Offline downloads](review/README.md) · [Executive briefing](../../site/send-brief/index.html) · [Browser lab PR](https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1) · [Instructions for the lab](https://github.com/SovereignWebsite/Site__Platform__AWS/blob/53b346423fe3200273b8e8d74975dfbdbea7d5f9/docs/send-lab/README.md) · [Claude hand-off](handoff.md)
+[Review files](review/README.md) · [Briefing source](../../site/send-brief/index.html) · [Platform PR](https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1) · [Claude prompt](handoff.md) · [Proposed backlog](backlog.md)
 
-## Where the evidence leads
+## What to try
 
-| Finding | Recommended next action | Record |
+1. Download the [single-file lab](review/AWS-Send-Lab.html) and open it in Chromium. Regional discovery starts with a synthetic existing account. Create a request, review it, simulate owner sign-in and approve one read. Repeat with the other agent or inject a count mismatch.
+2. Try version metadata, early stop and expiry. In Evidence record the public pin separately and download the JSON. Verify it in Node with the [instructions](https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1b9eb5a0ac398e2e91e0014a490fce202d5db837/docs/send-lab/README.md). Compare [the sample](demo-evidence.json). Both providers are simulated in the same browser. The independent process checks integrity only.
+3. In Deployment choose the empty account, load onboarding fixtures and compare both paths. Inspect the digest and permissions, try failure, update and rollback. The example region us-east-1 is a fixture. No application artefact, IAM trust or cloud account is selected.
+
+## Evidence and outstanding decisions
+
+| Finding | Action before use | Record |
 |---|---|---|
-| The browser already has sign-in, WebCrypto, a synthetic AWS backend and selected change-set flows. The roles site is introductory. Selected credentials can persist in a sealed store. | Keep privileged work separate. Resolve the role-name collision between v2.3b and the v3.1 foundation before onboarding. | [Current state, releases and source](platform.md) |
-| User serves vault operations. Admin supports authenticated workflows. Main and dev differ, as do ZIP and image packaging. An earlier customer Vault stack answers health at the edge. | Publish one immutable build with a dependency manifest. Verify the application behind the endpoint and the installed Lambda separately. | [Source to account, including rollback](send.md) |
-| 13 AWS preflight combinations passed. The existing string signer hashes a binary buffer incorrectly. HTTP access from a worker proves neither permission nor browser compatibility. | Try direct CloudFormation using pre-staged regional artefacts. Keep a protected runner as an alternative under the same review. | [Approaches A and B](cors.md) · [Recorded headers](preflight-results.json) |
-| Claude has a working approval and encrypted delivery rehearsal. The current real allowlist covers S3 bucket listing. Lambda is twin-only. | Test one broker-filtered metadata read under a separate session grant. Reconcile shared environment licence restrictions first. | [History, seven profiles and threat boundaries](access.md) |
-| The cell was seeded and is forming. Prior work is distributed across the platform site and agent repositories. | Retain the existing lead. Review a pending joiner, combine browser/dev and IAM/STS, reuse Send and independent review owners. | [Team and onboarding prompts](team.md) · [Pending joiner](joiner/now.md) |
-| Two paths and a grant lifecycle work offline. No signed deployment in a new account or independently licensed live read has been demonstrated. | Continue independent reviews and packaging while target selection is open. | [Test evidence](evidence.md) · [Proposed decisions](decisions.md) · [Prioritised backlog](backlog.md) |
+| The existing browser has federation, signing, synthetic AWS and change-set flows. Roles administration remains separate. | Resolve the conflicting S3 role name before v3.1. Keep real grant checks separate from the lab. | [Platform and websites](platform.md) |
+| The Lambda tag inventory can omit functions and expose tag values. Configuration calls can return sensitive settings. | Filter at the executor, show only approved matches and aggregate counts, reconcile gaps. Establish the actual session key, issuer and durable one-use store. | [Authority, profile limits and evidence](access.md) |
+| User serves vault routes. Some existing authenticated workflows depend on additional services. | Prove the permitted standalone routes and cold-start behaviour without Admin. Verify actual code and dependency bytes separately. | [Deployment map](send.md) · [Non-deployable source candidate](candidate.json) |
+| Measured preflights passed. The existing signer fails a binary fixture. | Prefer reviewed regional artefacts. Rehearse protected dispatch as an alternative to direct CloudFormation. Never retry an ambiguous write. | [Transport](cors.md) · [Prior observations](preflight-results.json) |
+| The keeper acknowledged this co-conductor. The joiner remains unlicensed. | Use existing platform, IAM and Signing owners. Request independent Security and licence reviews. Leave the shared board with the keeper. | [Team and prompts](team.md) · [Pending joiner](../../site/factory/dinis-cruz/cg-1/aws/now.md) |
+| A filtered read and both release routes run offline. | Dinis can specify the desired map now. Before a real read, agree an account label, region, permitted names and returned fields privately. Seek separate explicit approval for each live call, change, grant or spend. | [Test evidence](evidence.md) · [Decisions](decisions.md) |
 
-## What the team can try now
+## Practice and next handoff
 
-1. Check out [the platform review head](https://github.com/SovereignWebsite/Site__Platform__AWS/tree/53b346423fe3200273b8e8d74975dfbdbea7d5f9). Open site/poc/send-lab/index.html locally. The connected AWS site remains unchanged.
-2. Sign in to the simulation, load onboarding fixtures, review the plan and choose a path. Approve a simulated deployment. Try a failed candidate, a successful update and an approved rollback.
-3. Create a separate simulated agent request, inspect its JSON and approve it. Verify the expected deployment, introduce drift and stop or expire the session. Compare the downloaded journal to [this recorded example](demo-evidence.json).
-4. Return findings against the reviewed head. The [next-session instructions](joiner/restart.md) describe what has to be rechecked. Release and policy changes stay with existing owners.
-
-## Engineering practice
-
-The [coding survey](https://coding.sgit.ai/) informed native HTML, scoped files, tokenised CSS, runtime checks, one-purpose modules and no build dependency for local use. The [NFR evidence](https://nfrs.sgit.ai/) informed dated measurements, negative cases, observable failure, versioned records and explicit limits. Here the owner requested simulated AWS integrations. The business logic, signing, cryptographic checks and browser interaction run locally. The AWS services, runner, identity and deployment are fixtures. Real integration remains a distinct acceptance gate.
-
-A future Factory service would replace one application manifest, dependency adapter and verification contract at a time. Keep owner approval, digest checks, execution receipts and revocation independent of the application. A second application and region are the test of reuse.
+The [coding survey](https://coding.sgit.ai/) informed the use of native browser components, scoped modules and independent tests. The [NFR work](https://nfrs.sgit.ai/) informed dated measurements, negative cases and visible failure. Keep application manifests separate from authority and audit so another Factory team can exercise the same workflow. [Restart notes](../../site/factory/dinis-cruz/cg-1/aws/restart.md) list checks for a new session. No recurring process or live service has been activated.

@@ -2,6 +2,8 @@
 
 **Use the existing twin and planning components. Keep SG/Send changes in simulation while the team resolves two concrete issues.** The published bootstrap and proposed foundation both declare the same S3 role with different powers. The current signer hashes text, so it cannot sign a raw ZIP upload correctly. A versioned release object in the target region avoids the browser upload step.
 
+**Review update.** The [keeper](https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pull/1#issuecomment-7660958006) confirmed both observations. IAM has proposed a [separate discovery role](https://github.com/SovereignWebsite/Site__Agent__AWS/blob/0279023279e10b857da79d9d264b231c854abb42/site/factory/dinis-cruz/cl-2/iam/design/2026-12-12__lambda-inventory-and-first-deploy.md). Keep v3.1 blocked pending ownership and subject checks. The [later signing prototype](https://github.com/SovereignWebsite/Site__Platform__AWS/commit/0269e2bbc3865c368d5ffe1bea11d82b29d8a020) adds text-signature and canonical JSON work. It has a separate purpose from the live grant verifier. The site observations below remain pinned to the surveyed publication. A newer branch does not establish a newer deployment.
+
 ## What was actually observed
 
 | Question | Observation and evidence | Limit |
@@ -89,7 +91,7 @@ Run the adjacent `verify-platform.cjs` with Node, Playwright and Chromium, passi
 | Raw byte digest / coerced string digest | false / true |
 | Bootstrap and foundation static comparison | Both published hashes matched. One duplicate role name. |
 
-The script asserts browser and twin behaviour. It reports the current signer, role and template findings so maintainers can compare them after fixes. No live AWS CORS or IAM conclusion follows from a loopback test.
+The script asserts browser and twin behaviour and reports the role and template findings. It now explicitly fails when the signer hashes string-coerced binary input. See [replay evidence](evidence.md). No live AWS CORS or IAM conclusion follows from a loopback test.
 
 [root]: https://github.com/SovereignWebsite/Site__Platform__AWS/tree/2b047f4c7461c013f84c309bf701b54f029d0f92
 [admin]: https://github.com/SovereignWebsite/Site__Platform__AWS__Roles/tree/4b1c9582559dfacb1b8d2ce26b906c0c050f8009

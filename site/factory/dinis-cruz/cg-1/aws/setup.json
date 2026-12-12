@@ -21,7 +21,7 @@
   "home_repository": {
     "repo": "SovereignWebsite/AgileCell__Platform__AWS",
     "branch": "dev",
-    "area": "docs/send/joiner/",
+    "area": "site/factory/dinis-cruz/cg-1/aws/",
     "access": "topic branch PR only"
   },
   "working_repositories": [
@@ -70,5 +70,5 @@
   "role_file": "role.md",
   "vaults": [],
   "secrets_incidents": [],
-  "updated_at": "2026-12-12T21:39Z"
+  "updated_at": "2026-12-12T22:45Z"
 }

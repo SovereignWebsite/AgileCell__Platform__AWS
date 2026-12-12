@@ -1,9 +1,9 @@
 """Reproduce the SG/Send source comparison offline with Python 3.10+.
 
-python3 verify-send.py /path/to/SGraph-AI__App__Send
+python3 verify-send.py /path/to/SGraph-AI__App__Send [--candidate candidate.json]
 
-Exit 0 means ten reviewed files match the v0.34.6 reference. Exit 1 indicates
-drift, and 2 means the snapshot is unreadable. This is a source comparison only.
+Exit 0 means the ten reviewed files and any requested candidate match.
+Exit 1 indicates drift. Exit 2 means the inputs cannot be checked.
 It cannot attest a complete checkout, running service, release ZIP, signer, or
 deployment authorisation. Never import the upstream deploy tests here.
 """
@@ -11,7 +11,10 @@ import argparse
 import ast
 import hashlib
 import json
+import sys
 from pathlib import Path
+
+from candidate import render
 
 REFERENCE = '522192cdb262551bd495452b4503869ce306690c'
 SHA256 = {
@@ -56,7 +59,7 @@ def compare(root):
               and node.func.attr in {'add_route_get', 'add_route_post'}
               and len(node.args) == 1 and isinstance(node.args[0], ast.Attribute)}
     builder = trees['Lambda__Dependencies__Builder.py']
-    return dict(reference=REFERENCE, scope='reviewed source files only',
+    report = dict(reference=REFERENCE, scope='reviewed source files only',
                 files_checked=len(SHA256), changed=changed, matches=not changed,
                 append_handlers=len(routes), has_limits='limits' in routes,
                 top_level_dependencies_match=sorted(packages[0]) == sorted(packages[1]),
@@ -64,17 +67,37 @@ def compare(root):
                 wheel_target_matches=(literal(builder, 'LAMBDA_PLATFORM') == 'manylinux2014_x86_64'
                                       and literal(builder, 'LAMBDA_ABI') == 'cp313'
                                       and literal(builder, 'LAMBDA_PYTHON') == '3.13'))
+    # Never render unreviewed strings into a candidate or a diagnostic.
+    manifest = None
+    if report['matches']:
+        manifest = render(report, SHA256, packages[0], literal(builder, 'LAMBDA_RUNTIME_PACKAGES'))
+    return report, manifest
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkout', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--emit-candidate', action='store_true', help='Write a review-only manifest to stdout')
+    mode.add_argument('--candidate', type=Path, help='Compare exact bytes with the regenerated review manifest')
+    args = parser.parse_args()
     try:
-        report = compare(parser.parse_args().checkout)
+        report, manifest = compare(args.checkout)
+        if args.emit_candidate and manifest is not None:
+            sys.stdout.buffer.write(manifest)
+            return 0
+        if args.candidate:
+            path = args.candidate
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 32_768:
+                raise ValueError('unexpected candidate')
+            report['source_matches'] = report['matches']
+            report['candidate_matches'] = manifest is not None and path.read_bytes() == manifest
+            report['matches'] = report['source_matches'] and report['candidate_matches']
+            report['deployable'] = False
     except (OSError, ValueError, SyntaxError, KeyError, RuntimeError, TypeError):
-        print(json.dumps(dict(matches=False, error='Source is missing, unreadable or incompatible')))
+        print(json.dumps(dict(matches=False, error='Source or candidate unavailable or incompatible')), file=sys.stderr)
         return 2
-    print(json.dumps(report, sort_keys=True, indent=2))
+    print(json.dumps(report, sort_keys=True, indent=2), file=sys.stderr if args.emit_candidate else sys.stdout)
     return 0 if report['matches'] else 1
 
 

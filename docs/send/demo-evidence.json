@@ -2,83 +2,128 @@
   "simulated": true,
   "events": [
     {
-      "time": "2026-12-12T21:50:36.353Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "Inspected install plan ea8658237079 via direct."
+      "time": "2026-12-12T22:50:18.689Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "Inspected update plan 14b8d97d2f94 via direct."
     },
     {
-      "time": "2026-12-12T21:50:36.558Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:18.801Z",
+      "scope": "twin-dev/us-east-1",
       "message": "Simulated Google owner authenticated."
     },
     {
-      "time": "2026-12-12T21:50:36.587Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:18.876Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "Requested inventory by fixture-8aabd43052ddc696a2fb7d4a8622a6ff · 96c2f757b11c16024896cbbf42c10cba"
+    },
+    {
+      "time": "2026-12-12T22:50:18.910Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "96c2f757b11c16024896cbbf42c10cba approved until 2026-12-12T23:05:18.910Z"
+    },
+    {
+      "time": "2026-12-12T22:50:18.959Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "Checks passed for 96c2f757b11c16024896cbbf42c10cba. One use consumed."
+    },
+    {
+      "time": "2026-12-12T22:50:19.042Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "Requested inventory by fixture-2104b1e3214e623b9488de6b04022a76 · 984f6f00925bfa10d4442f23e5c6a17d"
+    },
+    {
+      "time": "2026-12-12T22:50:19.079Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "984f6f00925bfa10d4442f23e5c6a17d approved until 2026-12-12T23:05:19.078Z"
+    },
+    {
+      "time": "2026-12-12T22:50:19.158Z",
+      "scope": "twin-dev/us-east-1",
+      "message": "Checks passed for 984f6f00925bfa10d4442f23e5c6a17d. One use consumed."
+    },
+    {
+      "time": "2026-12-12T22:50:19.235Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Inspected install plan fe5a00d729d0 via direct."
+    },
+    {
+      "time": "2026-12-12T22:50:19.268Z",
+      "scope": "twin-new/us-east-1",
       "message": "Loaded onboarding fixtures. No IAM changes."
     },
     {
-      "time": "2026-12-12T21:50:36.603Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "Inspected install plan d9dc8c917c56 via direct."
+      "time": "2026-12-12T22:50:19.275Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Inspected install plan acf822a8c5a2 via direct."
     },
     {
-      "time": "2026-12-12T21:50:36.790Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "Owner approved d9dc8c917c56 · scenario none."
+      "time": "2026-12-12T22:50:19.319Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Owner approved acf822a8c5a2 · scenario none."
     },
     {
-      "time": "2026-12-12T21:50:36.971Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:19.508Z",
+      "scope": "twin-new/us-east-1",
       "message": "Verified the pinned fixture and inventory revision."
     },
     {
-      "time": "2026-12-12T21:50:37.154Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:19.692Z",
+      "scope": "twin-new/us-east-1",
       "message": "Browser signed ExecuteChangeSet locally with dummy inputs. Transport intercepted."
     },
     {
-      "time": "2026-12-12T21:50:37.334Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:19.872Z",
+      "scope": "twin-new/us-east-1",
       "message": "Staged v1. Existing traffic stays on its current version."
     },
     {
-      "time": "2026-12-12T21:50:37.515Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:20.053Z",
+      "scope": "twin-new/us-east-1",
       "message": "Health and append limits passed. Disposable append and read-back matched in memory."
     },
     {
-      "time": "2026-12-12T21:50:37.695Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:20.233Z",
+      "scope": "twin-new/us-east-1",
       "message": "Serving alias now points to v1."
     },
     {
-      "time": "2026-12-12T21:50:38.154Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "Requested verify by chatgpt-af925c8dbf41eea7e494241c5274a797 · 8a08800f8cb89bd0df39f027bd6c89dd"
+      "time": "2026-12-12T22:50:20.777Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Requested verify by fixture-b5c46c0e14b4e091d375df672431e676 · daea6b22d117dc21dd2315d2caede829"
     },
     {
-      "time": "2026-12-12T21:50:38.272Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "8a08800f8cb89bd0df39f027bd6c89dd approved until 2026-12-12T22:05:38.272Z"
+      "time": "2026-12-12T22:50:20.815Z",
+      "scope": "twin-new/us-east-1",
+      "message": "daea6b22d117dc21dd2315d2caede829 approved until 2026-12-12T23:05:20.815Z"
     },
     {
-      "time": "2026-12-12T21:50:38.334Z",
-      "scope": "twin-new/eu-west-2",
-      "message": "Checks passed for 8a08800f8cb89bd0df39f027bd6c89dd."
+      "time": "2026-12-12T22:50:20.893Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Checks passed for daea6b22d117dc21dd2315d2caede829. One use consumed."
     },
     {
-      "time": "2026-12-12T22:05:38.388Z",
-      "scope": "twin-new/eu-west-2",
+      "time": "2026-12-12T22:50:20.958Z",
+      "scope": "twin-new/us-east-1",
+      "message": "Requested verify by fixture-e1eeef01200f557430b7460fe6f86d27 · 95b6988180617b2ae8c0c04c34156b97"
+    },
+    {
+      "time": "2026-12-12T22:50:21.014Z",
+      "scope": "twin-new/us-east-1",
+      "message": "95b6988180617b2ae8c0c04c34156b97 approved until 2026-12-12T23:05:21.014Z"
+    },
+    {
+      "time": "2026-12-12T23:05:21.062Z",
+      "scope": "twin-new/us-east-1",
       "message": "Access window closed."
     }
   ],
   "plans": [
     {
       "definition": {
-        "schema": "send-lab/deployment/0.1",
+        "schema": "send-lab/deployment/0.2",
         "simulated": true,
         "account": "twin-new",
-        "region": "eu-west-2",
+        "region": "us-east-1",
         "stack": "sws-send-dev",
         "name": "sg-send-user--dev",
         "runtime": "python3.13",
@@ -86,13 +131,13 @@
         "urlAuth": "AWS_IAM",
         "alias": "serving",
         "storage": "private-retained",
+        "bucket": "sws-send-twin-new-us-east-1",
         "dependencies": "regional-zip-loader",
-        "admin": "separate-private-fixture",
         "artifact": {
           "release": "r18",
-          "key": "releases/eu-west-2/user/r18.zip",
+          "key": "releases/us-east-1/user/r18.zip",
           "objectVersion": "fixture-r18",
-          "sha256": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771"
+          "sha256": "95d26cbb5accf30b03a2fd1a84687145e3bf034eeca7bfa1e6e8f95a8aea1792"
         },
         "memory": 1024,
         "version": "1"
@@ -144,7 +189,7 @@
         ],
         [
           "Runtime role",
-          "Write function logs, read the pinned dependencies and use the dedicated app storage. Keep Admin data separate."
+          "Write function logs, read the pinned dependencies and use only the private vault bucket sws-send-twin-new-us-east-1."
         ],
         [
           "Smoke runner",
@@ -152,26 +197,115 @@
         ]
       ],
       "blockers": [],
-      "id": "d9dc8c917c56a764a924a83137ab9652752f9866d70bf772593ad259617ab992"
+      "id": "acf822a8c5a24a2adfb4702d3813144b2c21f9ee73ccdc6b0f50d06945608c95"
     }
   ],
   "requests": [
     {
-      "schema": "send-lab/request/0.1",
+      "schema": "licence-to-execute/request/0.1",
       "simulated": true,
-      "request_id": "8a08800f8cb89bd0df39f027bd6c89dd",
-      "agent": "cg-1.aws.qa@dinis",
-      "session": "chatgpt-af925c8dbf41eea7e494241c5274a797",
+      "request_id": "96c2f757b11c16024896cbbf42c10cba",
+      "agent": "cg-1.aws.conductor@dinis",
+      "session": "fixture-8aabd43052ddc696a2fb7d4a8622a6ff",
+      "licence": "fixture:unlicensed",
+      "key": "fixture:ephemeral",
+      "key_signing_fingerprint": "sha256:7e422599:570fa900:3e13e3a5:aaa850d1:460c49e3:404e656e:1075ef5a:60c104dd",
+      "task": "SG/Send User Lambda inspection rehearsal",
+      "profile": "inventory",
+      "target": {
+        "account": "twin-dev",
+        "region": "us-east-1",
+        "name": "sg-send-user--dev"
+      },
+      "purpose": "Discover one approved name and check coverage",
+      "operations": [
+        "Match approved name and compare regional counts"
+      ],
+      "resources": [
+        "twin-dev/us-east-1/function/sg-send-user--dev"
+      ],
+      "aws": {
+        "account_label": "twin-dev",
+        "region": "us-east-1",
+        "role": "fixture-filtered-read",
+        "duration_seconds": 900,
+        "role_session_name": "cg-1.aws.conductor.96c2f757",
+        "session_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "fixture:inventory",
+              "Resource": "twin-dev/us-east-1/function/sg-send-user--dev"
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-12T22:50:18.875Z",
+      "expires_at": "2026-12-12T23:05:18.875Z"
+    },
+    {
+      "schema": "licence-to-execute/request/0.1",
+      "simulated": true,
+      "request_id": "984f6f00925bfa10d4442f23e5c6a17d",
+      "agent": "cl-2.aws.dev@dinis",
+      "session": "fixture-2104b1e3214e623b9488de6b04022a76",
+      "licence": "fixture:unlicensed",
+      "key": "fixture:ephemeral",
+      "key_signing_fingerprint": "sha256:b37eea90:e4afe619:a1c4c9fb:f2144912:943737e1:2e9401f1:a779447d:c9197575",
+      "task": "SG/Send User Lambda inspection rehearsal",
+      "profile": "inventory",
+      "target": {
+        "account": "twin-dev",
+        "region": "us-east-1",
+        "name": "sg-send-user--dev"
+      },
+      "purpose": "Discover one approved name and check coverage",
+      "operations": [
+        "Match approved name and compare regional counts"
+      ],
+      "resources": [
+        "twin-dev/us-east-1/function/sg-send-user--dev"
+      ],
+      "aws": {
+        "account_label": "twin-dev",
+        "region": "us-east-1",
+        "role": "fixture-filtered-read",
+        "duration_seconds": 900,
+        "role_session_name": "cl-2.aws.dev.984f6f00",
+        "session_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "fixture:inventory",
+              "Resource": "twin-dev/us-east-1/function/sg-send-user--dev"
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-12T22:50:19.042Z",
+      "expires_at": "2026-12-12T23:05:19.042Z"
+    },
+    {
+      "schema": "licence-to-execute/request/0.1",
+      "simulated": true,
+      "request_id": "daea6b22d117dc21dd2315d2caede829",
+      "agent": "cg-1.aws.conductor@dinis",
+      "session": "fixture-b5c46c0e14b4e091d375df672431e676",
+      "licence": "fixture:unlicensed",
+      "key": "fixture:ephemeral",
+      "key_signing_fingerprint": "sha256:3c0f879f:4168ae43:1732a4a3:0735764f:887a1028:c05b8931:4cc780ae:e859d0c0",
+      "task": "SG/Send User Lambda inspection rehearsal",
       "profile": "verify",
       "target": {
         "account": "twin-new",
-        "region": "eu-west-2",
+        "region": "us-east-1",
         "name": "sg-send-user--dev",
         "version": "1",
-        "digest": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771",
+        "digest": "95d26cbb5accf30b03a2fd1a84687145e3bf034eeca7bfa1e6e8f95a8aea1792",
         "runtime": "python3.13"
       },
-      "task": "SG/Send User Lambda deployment rehearsal",
       "purpose": "Verify the release and its health",
       "operations": [
         "Read version, runtime and code digest",
@@ -182,36 +316,164 @@
         "Read aggregate error count"
       ],
       "resources": [
-        "twin-new/eu-west-2/function/sg-send-user--dev:1",
-        "twin-new/eu-west-2/stack/sws-send-dev",
-        "twin-new/eu-west-2/binding/sws-send-dev/vault",
-        "twin-new/eu-west-2/function/sg-send-user--dev:1/api/info/health",
-        "twin-new/eu-west-2/function/sg-send-user--dev:1/api/vault/append/limits",
-        "twin-new/eu-west-2/function/sg-send-user--dev:1/metrics/errors"
+        "twin-new/us-east-1/function/sg-send-user--dev:1",
+        "twin-new/us-east-1/stack/sws-send-dev",
+        "twin-new/us-east-1/binding/sws-send-dev/vault",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/api/info/health",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/api/vault/append/limits",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/metrics/errors"
       ],
-      "duration_seconds": 900,
-      "created_at": "2026-12-12T21:50:38.154Z",
-      "expires_at": "2026-12-12T22:05:38.154Z"
+      "aws": {
+        "account_label": "twin-new",
+        "region": "us-east-1",
+        "role": "fixture-filtered-read",
+        "duration_seconds": 900,
+        "role_session_name": "cg-1.aws.conductor.daea6b22",
+        "session_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "fixture:verify",
+              "Resource": "twin-new/us-east-1/function/sg-send-user--dev:1"
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-12T22:50:20.774Z",
+      "expires_at": "2026-12-12T23:05:20.774Z"
+    },
+    {
+      "schema": "licence-to-execute/request/0.1",
+      "simulated": true,
+      "request_id": "95b6988180617b2ae8c0c04c34156b97",
+      "agent": "cg-1.aws.conductor@dinis",
+      "session": "fixture-e1eeef01200f557430b7460fe6f86d27",
+      "licence": "fixture:unlicensed",
+      "key": "fixture:ephemeral",
+      "key_signing_fingerprint": "sha256:4335e1e1:84263c65:12a497d7:14218fd4:bf675ebe:9e900ceb:24d292fb:7134b781",
+      "task": "SG/Send User Lambda inspection rehearsal",
+      "profile": "verify",
+      "target": {
+        "account": "twin-new",
+        "region": "us-east-1",
+        "name": "sg-send-user--dev",
+        "version": "1",
+        "digest": "95d26cbb5accf30b03a2fd1a84687145e3bf034eeca7bfa1e6e8f95a8aea1792",
+        "runtime": "python3.13"
+      },
+      "purpose": "Verify the release and its health",
+      "operations": [
+        "Read version, runtime and code digest",
+        "Check stack status",
+        "Check storage binding",
+        "GET /api/info/health",
+        "GET /api/vault/append/limits",
+        "Read aggregate error count"
+      ],
+      "resources": [
+        "twin-new/us-east-1/function/sg-send-user--dev:1",
+        "twin-new/us-east-1/stack/sws-send-dev",
+        "twin-new/us-east-1/binding/sws-send-dev/vault",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/api/info/health",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/api/vault/append/limits",
+        "twin-new/us-east-1/function/sg-send-user--dev:1/metrics/errors"
+      ],
+      "aws": {
+        "account_label": "twin-new",
+        "region": "us-east-1",
+        "role": "fixture-filtered-read",
+        "duration_seconds": 900,
+        "role_session_name": "cg-1.aws.conductor.95b69881",
+        "session_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "fixture:verify",
+              "Resource": "twin-new/us-east-1/function/sg-send-user--dev:1"
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-12T22:50:20.957Z",
+      "expires_at": "2026-12-12T23:05:20.957Z"
     }
   ],
   "reports": [
     {
-      "schema": "send-lab/evidence/0.1",
+      "schema": "send-lab/evidence/0.2",
       "simulated": true,
-      "request_id": "8a08800f8cb89bd0df39f027bd6c89dd",
-      "agent": "cg-1.aws.qa@dinis",
-      "session": "chatgpt-af925c8dbf41eea7e494241c5274a797",
+      "request_id": "96c2f757b11c16024896cbbf42c10cba",
+      "agent": "cg-1.aws.conductor@dinis",
+      "session": "fixture-8aabd43052ddc696a2fb7d4a8622a6ff",
+      "profile": "inventory",
+      "target": {
+        "account": "twin-dev",
+        "region": "us-east-1",
+        "name": "sg-send-user--dev"
+      },
+      "checked_at": "2026-12-12T22:50:18.958Z",
+      "expires_at": "2026-12-12T23:05:18.910Z",
+      "ok": true,
+      "checks": [
+        {
+          "name": "Approved name",
+          "ok": true,
+          "detail": "sg-send-user--dev"
+        },
+        {
+          "name": "Regional counts",
+          "ok": true,
+          "detail": "1 discovered / 1 reported"
+        }
+      ]
+    },
+    {
+      "schema": "send-lab/evidence/0.2",
+      "simulated": true,
+      "request_id": "984f6f00925bfa10d4442f23e5c6a17d",
+      "agent": "cl-2.aws.dev@dinis",
+      "session": "fixture-2104b1e3214e623b9488de6b04022a76",
+      "profile": "inventory",
+      "target": {
+        "account": "twin-dev",
+        "region": "us-east-1",
+        "name": "sg-send-user--dev"
+      },
+      "checked_at": "2026-12-12T22:50:19.158Z",
+      "expires_at": "2026-12-12T23:05:19.078Z",
+      "ok": true,
+      "checks": [
+        {
+          "name": "Approved name",
+          "ok": true,
+          "detail": "sg-send-user--dev"
+        },
+        {
+          "name": "Regional counts",
+          "ok": true,
+          "detail": "1 discovered / 1 reported"
+        }
+      ]
+    },
+    {
+      "schema": "send-lab/evidence/0.2",
+      "simulated": true,
+      "request_id": "daea6b22d117dc21dd2315d2caede829",
+      "agent": "cg-1.aws.conductor@dinis",
+      "session": "fixture-b5c46c0e14b4e091d375df672431e676",
       "profile": "verify",
       "target": {
         "account": "twin-new",
-        "region": "eu-west-2",
+        "region": "us-east-1",
         "name": "sg-send-user--dev",
         "version": "1",
-        "digest": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771",
+        "digest": "95d26cbb5accf30b03a2fd1a84687145e3bf034eeca7bfa1e6e8f95a8aea1792",
         "runtime": "python3.13"
       },
-      "checked_at": "2026-12-12T21:50:38.334Z",
-      "expires_at": "2026-12-12T22:05:38.272Z",
+      "checked_at": "2026-12-12T22:50:20.892Z",
+      "expires_at": "2026-12-12T23:05:20.815Z",
       "ok": true,
       "checks": [
         {
@@ -261,5 +523,12 @@
         }
       ]
     }
-  ]
+  ],
+  "receipt": {
+    "schema": "send-lab/receipt/0.1",
+    "algorithm": "ECDSA-P256-SHA256-raw-rs",
+    "public_key": "04775c05d04add5e4473798c94d1484a3766bdf79f4e409015383a0e1c120105bf749a82028975e9b997e783b4f89ae5193a5dfe26f52538cf2ac59f99d051f228",
+    "head": "fa8bf4313a5f4b3862fc50f091ce73d8e8cb369fe170a308a912b1c0cb3d5fc2",
+    "signature": "540d5f8fd12a9f7e6717a9b943e5508f045b9d9cf4724952341bded8ac7bf0c370f29c7b142eb96c63af90a59749d38ac2cd7fcf64253c63853295249954b75e"
+  }
 }

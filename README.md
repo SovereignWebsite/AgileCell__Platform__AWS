@@ -5,4 +5,4 @@ aws.platform.cells.sovereignweb.site: The Agile Cell for the AWS Platform: its r
 
 [Start with the 12 December review](docs/send/README.md) · [Executive briefing source](site/send-brief/index.html) · [Delivery order](docs/send/backlog.md) · [Offline lab PR](https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1)
 
-The review proposes a new-account pilot. No live deployment, IAM change or agent grant is authorised by these records.
+The revised draft starts with filtered Lambda discovery and rehearses one User function with regional storage. No live deployment, IAM change or agent grant is authorised by these records.

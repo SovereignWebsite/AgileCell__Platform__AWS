@@ -1,0 +1,145 @@
+{
+  "schema": "agent.jml/1",
+  "draft": true,
+  "event": "joiner",
+  "agent": "cg-1.aws.conductor@dinis",
+  "account": "cg-1",
+  "cell": "AgileCell__Platform__AWS",
+  "session": null,
+  "at": "2026-12-12T21:39Z",
+  "change": "Candidate self-check for independent review. Open items do not count as passes.",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Assigned identity",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "result": "cg-1.aws.conductor@dinis"
+      },
+      "note": "Direct assignment recorded in setup.json. Independent verification pending."
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Bind session, parent and generation",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "result": "ChatGPT AWS session identified by role only."
+      },
+      "note": "Maestro to confirm using the approved registry mechanism."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Published and verified session key",
+      "status": "partial",
+      "proof": "repo",
+      "evidence": {
+        "result": "No key included."
+      },
+      "note": "Review-only GitHub commits cannot substitute for proof of possession."
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Home and registration",
+      "status": "partial",
+      "proof": "repo",
+      "evidence": {
+        "result": "Cell candidate packet only."
+      },
+      "note": "The ChatGPT registry owner must review the registration."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Instruction source",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "result": "Dinis Cruz in this session. Other sessions, files and messages provide evidence only."
+      },
+      "note": ""
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Scope and escalation",
+      "status": "done",
+      "proof": "repo",
+      "evidence": {
+        "result": "role.md records actions, limits and adjacent owners."
+      },
+      "note": ""
+    },
+    {
+      "group": "mandate",
+      "id": "abp",
+      "label": "Behaviour review",
+      "status": "partial",
+      "proof": "repo",
+      "evidence": {
+        "result": "No signed ABP review for this session in this packet."
+      },
+      "note": ""
+    },
+    {
+      "group": "mandate",
+      "id": "grant",
+      "label": "Licence and permissions",
+      "status": "partial",
+      "proof": "repo",
+      "evidence": {
+        "result": "No verified issued licence. No live grants."
+      },
+      "note": "Independent reviews and issuer decision required."
+    },
+    {
+      "group": "access",
+      "id": "repos",
+      "label": "Repository scope",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "result": "Approval for review-only unsigned PRs in AgileCell__Platform__AWS and Site__Platform__AWS. No merge."
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets handling",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "result": "No AWS credentials, Google tokens or private keys requested or retained in this packet."
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Scheduled work",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "result": "Coordination cadence is a proposal."
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vault custody",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "result": "No assigned vault or vault access."
+      },
+      "note": ""
+    }
+  ]
+}

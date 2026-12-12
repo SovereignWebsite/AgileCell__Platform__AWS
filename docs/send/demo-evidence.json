@@ -1,0 +1,265 @@
+{
+  "simulated": true,
+  "events": [
+    {
+      "time": "2026-12-12T21:50:36.353Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Inspected install plan ea8658237079 via direct."
+    },
+    {
+      "time": "2026-12-12T21:50:36.558Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Simulated Google owner authenticated."
+    },
+    {
+      "time": "2026-12-12T21:50:36.587Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Loaded onboarding fixtures. No IAM changes."
+    },
+    {
+      "time": "2026-12-12T21:50:36.603Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Inspected install plan d9dc8c917c56 via direct."
+    },
+    {
+      "time": "2026-12-12T21:50:36.790Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Owner approved d9dc8c917c56 · scenario none."
+    },
+    {
+      "time": "2026-12-12T21:50:36.971Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Verified the pinned fixture and inventory revision."
+    },
+    {
+      "time": "2026-12-12T21:50:37.154Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Browser signed ExecuteChangeSet locally with dummy inputs. Transport intercepted."
+    },
+    {
+      "time": "2026-12-12T21:50:37.334Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Staged v1. Existing traffic stays on its current version."
+    },
+    {
+      "time": "2026-12-12T21:50:37.515Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Health and append limits passed. Disposable append and read-back matched in memory."
+    },
+    {
+      "time": "2026-12-12T21:50:37.695Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Serving alias now points to v1."
+    },
+    {
+      "time": "2026-12-12T21:50:38.154Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Requested verify by chatgpt-af925c8dbf41eea7e494241c5274a797 · 8a08800f8cb89bd0df39f027bd6c89dd"
+    },
+    {
+      "time": "2026-12-12T21:50:38.272Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "8a08800f8cb89bd0df39f027bd6c89dd approved until 2026-12-12T22:05:38.272Z"
+    },
+    {
+      "time": "2026-12-12T21:50:38.334Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Checks passed for 8a08800f8cb89bd0df39f027bd6c89dd."
+    },
+    {
+      "time": "2026-12-12T22:05:38.388Z",
+      "scope": "twin-new/eu-west-2",
+      "message": "Access window closed."
+    }
+  ],
+  "plans": [
+    {
+      "definition": {
+        "schema": "send-lab/deployment/0.1",
+        "simulated": true,
+        "account": "twin-new",
+        "region": "eu-west-2",
+        "stack": "sws-send-dev",
+        "name": "sg-send-user--dev",
+        "runtime": "python3.13",
+        "architecture": "x86_64",
+        "urlAuth": "AWS_IAM",
+        "alias": "serving",
+        "storage": "private-retained",
+        "dependencies": "regional-zip-loader",
+        "admin": "separate-private-fixture",
+        "artifact": {
+          "release": "r18",
+          "key": "releases/eu-west-2/user/r18.zip",
+          "objectVersion": "fixture-r18",
+          "sha256": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771"
+        },
+        "memory": 1024,
+        "version": "1"
+      },
+      "action": "install",
+      "route": "direct",
+      "inventoryRevision": 1,
+      "current": null,
+      "changes": [
+        {
+          "logicalId": "VaultStorage",
+          "type": "AWS::S3::Bucket",
+          "action": "Add"
+        },
+        {
+          "logicalId": "FunctionLogs",
+          "type": "AWS::Logs::LogGroup",
+          "action": "Add"
+        },
+        {
+          "logicalId": "User",
+          "type": "AWS::Lambda::Function",
+          "action": "Add"
+        },
+        {
+          "logicalId": "Revision1",
+          "type": "AWS::Lambda::Version",
+          "action": "Add"
+        },
+        {
+          "logicalId": "Serving",
+          "type": "AWS::Lambda::Alias",
+          "action": "Add"
+        },
+        {
+          "logicalId": "PrivateURL",
+          "type": "AWS::Lambda::Url",
+          "action": "Add"
+        }
+      ],
+      "permissions": [
+        [
+          "Browser change role",
+          "cloudformation:CreateChangeSet, DescribeChangeSet, ExecuteChangeSet, DescribeStacks, DescribeStackEvents on sws-send-dev. Pass only the dedicated stack role."
+        ],
+        [
+          "Stack role",
+          "Manage the listed function, version, alias and IAM-only URL. Pass only its runtime role. Read the pinned build. Scope S3 and log setup to this stack."
+        ],
+        [
+          "Runtime role",
+          "Write function logs, read the pinned dependencies and use the dedicated app storage. Keep Admin data separate."
+        ],
+        [
+          "Smoke runner",
+          "Invoke this version and its IAM-only URL for synthetic checks. No deployment or IAM rights."
+        ]
+      ],
+      "blockers": [],
+      "id": "d9dc8c917c56a764a924a83137ab9652752f9866d70bf772593ad259617ab992"
+    }
+  ],
+  "requests": [
+    {
+      "schema": "send-lab/request/0.1",
+      "simulated": true,
+      "request_id": "8a08800f8cb89bd0df39f027bd6c89dd",
+      "agent": "cg-1.aws.qa@dinis",
+      "session": "chatgpt-af925c8dbf41eea7e494241c5274a797",
+      "profile": "verify",
+      "target": {
+        "account": "twin-new",
+        "region": "eu-west-2",
+        "name": "sg-send-user--dev",
+        "version": "1",
+        "digest": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771",
+        "runtime": "python3.13"
+      },
+      "task": "SG/Send User Lambda deployment rehearsal",
+      "purpose": "Verify the release and its health",
+      "operations": [
+        "Read version, runtime and code digest",
+        "Check stack status",
+        "Check storage binding",
+        "GET /api/info/health",
+        "GET /api/vault/append/limits",
+        "Read aggregate error count"
+      ],
+      "resources": [
+        "twin-new/eu-west-2/function/sg-send-user--dev:1",
+        "twin-new/eu-west-2/stack/sws-send-dev",
+        "twin-new/eu-west-2/binding/sws-send-dev/vault",
+        "twin-new/eu-west-2/function/sg-send-user--dev:1/api/info/health",
+        "twin-new/eu-west-2/function/sg-send-user--dev:1/api/vault/append/limits",
+        "twin-new/eu-west-2/function/sg-send-user--dev:1/metrics/errors"
+      ],
+      "duration_seconds": 900,
+      "created_at": "2026-12-12T21:50:38.154Z",
+      "expires_at": "2026-12-12T22:05:38.154Z"
+    }
+  ],
+  "reports": [
+    {
+      "schema": "send-lab/evidence/0.1",
+      "simulated": true,
+      "request_id": "8a08800f8cb89bd0df39f027bd6c89dd",
+      "agent": "cg-1.aws.qa@dinis",
+      "session": "chatgpt-af925c8dbf41eea7e494241c5274a797",
+      "profile": "verify",
+      "target": {
+        "account": "twin-new",
+        "region": "eu-west-2",
+        "name": "sg-send-user--dev",
+        "version": "1",
+        "digest": "7905956f451e7df44b4f436b2436349d7e308cb1214d5c087f89a0c0a5b12771",
+        "runtime": "python3.13"
+      },
+      "checked_at": "2026-12-12T21:50:38.334Z",
+      "expires_at": "2026-12-12T22:05:38.272Z",
+      "ok": true,
+      "checks": [
+        {
+          "name": "Function",
+          "ok": true,
+          "detail": "sg-send-user--dev"
+        },
+        {
+          "name": "Version",
+          "ok": true,
+          "detail": "1"
+        },
+        {
+          "name": "Runtime",
+          "ok": true,
+          "detail": "python3.13"
+        },
+        {
+          "name": "Code digest",
+          "ok": true,
+          "detail": "SHA-256 matches"
+        },
+        {
+          "name": "Stack",
+          "ok": true,
+          "detail": "Ready"
+        },
+        {
+          "name": "Storage",
+          "ok": true,
+          "detail": "Binding present"
+        },
+        {
+          "name": "Health",
+          "ok": true,
+          "detail": "GET /api/info/health returned ok"
+        },
+        {
+          "name": "Append limits",
+          "ok": true,
+          "detail": "Limits response validated"
+        },
+        {
+          "name": "Lambda errors",
+          "ok": true,
+          "detail": "Zero in the sample window"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Historical example only, cl-2.aws.conductor generation 3. No identity or access decision.",
+  "tested_at_utc": "2026-12-12T21:40Z",
+  "manifest": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/46b874c10ad5968d7a9f35f0a4c8385a1b281882/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.conductor/gen3/manifest.json",
+  "method": "Fetch GitHub base64 content at each pinned revision. Decode and SHA-256 the raw bytes, with no JSON rewriting. Compare the four current reviews with the original sources and the manifest, plus the decision and licence against the manifest. Superseded and ancillary entries excluded.",
+  "limits": "No independent signature, revocation or current authority verification.",
+  "checks": [
+    {
+      "file": "reviews/abp.json",
+      "expected_sha256": "6028a2504aee1bd5181f6c3c9a9fa839aa12bafc3b90e0e8fe526a1f619e0631",
+      "observed_sha256": "6028a2504aee1bd5181f6c3c9a9fa839aa12bafc3b90e0e8fe526a1f619e0631",
+      "original": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/78568ab4cde1a38cff1331e22494d0688f0dd37b/site/factory/dinis-cruz/cl-2/abp/licence/cl-2.aws.conductor/abp.json",
+      "source_sha256": "6028a2504aee1bd5181f6c3c9a9fa839aa12bafc3b90e0e8fe526a1f619e0631",
+      "match": true
+    },
+    {
+      "file": "reviews/accountant.json",
+      "expected_sha256": "b50493bf21c86af41c398d64eb1256411fd26490cd283cc7d93a88e28eec14b4",
+      "observed_sha256": "b50493bf21c86af41c398d64eb1256411fd26490cd283cc7d93a88e28eec14b4",
+      "original": "https://github.com/SovereignWebsite/Site__Agent__Accountant/blob/9c9593af8e9168aa4eabb0442a2afcf34b490c10/site/factory/dinis-cruz/cl-2/accountant/licence/cl-2.aws.conductor/gen3/accountant.json",
+      "source_sha256": "b50493bf21c86af41c398d64eb1256411fd26490cd283cc7d93a88e28eec14b4",
+      "match": true
+    },
+    {
+      "file": "reviews/jml.json",
+      "expected_sha256": "631a3aa6d2a048e3befefa810cc41e27282ed583082c887eacce82bab35b39fa",
+      "observed_sha256": "631a3aa6d2a048e3befefa810cc41e27282ed583082c887eacce82bab35b39fa",
+      "original": "https://github.com/SovereignWebsite/Site__Agent__JML/blob/a489ef58a7f6ca7869027b29f48f727ac8022bcc/site/factory/dinis-cruz/cl-2/licence/cl-2.aws.conductor/jml.json",
+      "source_sha256": "631a3aa6d2a048e3befefa810cc41e27282ed583082c887eacce82bab35b39fa",
+      "match": true
+    },
+    {
+      "file": "reviews/security.json",
+      "expected_sha256": "9c6ed706e69ced30af4460c21f1c17fa3e8475a54fc073ec49ef2e9473ae62b7",
+      "observed_sha256": "9c6ed706e69ced30af4460c21f1c17fa3e8475a54fc073ec49ef2e9473ae62b7",
+      "original": "https://github.com/SovereignWebsite/Site__Agent__Security/blob/107cc2933656987abb6f1768cab7c66cf8e0a436/site/factory/dinis-cruz/cl-2/security/licence/cl-2.aws.conductor/gen3/security.json",
+      "source_sha256": "9c6ed706e69ced30af4460c21f1c17fa3e8475a54fc073ec49ef2e9473ae62b7",
+      "match": true
+    },
+    {
+      "file": "decision.json",
+      "expected_sha256": "51fb012e2d436b5a2431b7f40bd3b05f613c67a8fd4d9c09dcd89f96846319db",
+      "observed_sha256": "51fb012e2d436b5a2431b7f40bd3b05f613c67a8fd4d9c09dcd89f96846319db",
+      "match": true
+    },
+    {
+      "file": "licence.json",
+      "expected_sha256": "5c08a63365d885ddc7d4f169c9ef91b3bc2337a291dcd328cf26b9c14534dc90",
+      "observed_sha256": "5c08a63365d885ddc7d4f169c9ef91b3bc2337a291dcd328cf26b9c14534dc90",
+      "match": true
+    }
+  ]
+}

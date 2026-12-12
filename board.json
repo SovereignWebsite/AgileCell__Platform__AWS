@@ -9,6 +9,66 @@
       "id": "B1",
       "column": "todo",
       "what": "Write the brief"
+    },
+    {
+      "id": "AWS-01",
+      "column": "done",
+      "what": "Map the AWS console, SG/Send packaging and session grant history"
+    },
+    {
+      "id": "AWS-02",
+      "column": "done",
+      "what": "Exercise both deployment paths and filtered session access offline"
+    },
+    {
+      "id": "AWS-03",
+      "column": "doing",
+      "what": "Review exact branch heads and confirm existing owners"
+    },
+    {
+      "id": "AWS-04",
+      "column": "todo",
+      "what": "Complete session registration and independent reviews"
+    },
+    {
+      "id": "AWS-05",
+      "column": "todo",
+      "what": "Confirm the pilot target and scope"
+    },
+    {
+      "id": "AWS-06",
+      "column": "todo",
+      "what": "Resolve role ownership and new account bootstrap"
+    },
+    {
+      "id": "AWS-07",
+      "column": "todo",
+      "what": "Produce a reproducible candidate manifest offline"
+    },
+    {
+      "id": "AWS-08",
+      "column": "todo",
+      "what": "Implement a one-use, filtered metadata operation in isolation"
+    },
+    {
+      "id": "AWS-09",
+      "column": "todo",
+      "what": "Prepare direct and controlled deployment adapters"
+    },
+    {
+      "id": "AWS-10",
+      "column": "todo",
+      "what": "Validate first signed read and browser transport"
+    },
+    {
+      "id": "AWS-11",
+      "column": "todo",
+      "what": "Rehearse live pilot and recovery with separate owner approvals"
+    },
+    {
+      "id": "AWS-12",
+      "column": "todo",
+      "what": "Prove reuse with a second Factory application"
     }
   ]
 }

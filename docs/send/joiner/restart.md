@@ -1,0 +1,6 @@
+# Hand-over
+
+1. Confirm the current assignment with Dinis's instructions in your own session. Read [role.md](role.md), [now.md](now.md), [team.md](../team.md), then the current AWS cell board, chronicle and PR heads. Reconcile the latest Claude hand-off before claiming a file. Record what changed.
+2. Verify your own identity, generation, key, parent, registry, scope and reviews. Do not reuse this packet as proof of another session's authority. If any binding is missing, keep access disabled. Ask the Maestro and Governance owners to resolve the open evidence in [jml.json](jml.json). An owner can verify the original instruction through the appropriate private channel.
+3. Re-run offline tests at the exact proposed revision. Compare the application release, deployment definition and desired verification profile with the current owner decisions. Return the test results, failed checks and the exact PR head to the keeper. Never use a live credential to test the simulation.
+4. On a change of responsibility, close the previous scope and re-review the new one. On departure, record outstanding work, end outstanding grants, rotate or retire session keys through their owners, and ask the issuer to record expiry or revocation. Retain non-sensitive evidence. A successor needs its own review.

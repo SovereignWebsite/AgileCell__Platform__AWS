@@ -4,7 +4,7 @@
 
 **Decision for Dinis.** Confirm whether the first pilot should be the SG/Send User Lambda with a separate private Admin service, a fresh development account, eu-west-2 and synthetic data only. Use upstream v0.34.6 as the source baseline for review. The 4 December platform-account decision remains separate. No change to existing DNS. Confirming the pilot would settle the design target. It would grant no access or permission to deploy.
 
-[Executive briefing](../../site/send-brief/index.html) · [Browser lab PR](https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1) · [Instructions for the lab](https://github.com/SovereignWebsite/Site__Platform__AWS/blob/53b346423fe3200273b8e8d74975dfbdbea7d5f9/docs/send-lab/README.md) · [Claude hand-off](handoff.md)
+[Offline downloads](review/README.md) · [Executive briefing](../../site/send-brief/index.html) · [Browser lab PR](https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1) · [Instructions for the lab](https://github.com/SovereignWebsite/Site__Platform__AWS/blob/53b346423fe3200273b8e8d74975dfbdbea7d5f9/docs/send-lab/README.md) · [Claude hand-off](handoff.md)
 
 ## Where the evidence leads
 

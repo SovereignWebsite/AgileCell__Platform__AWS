@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wcCf0YNvd/tOEzHY3cuTrj3sTTHw5gfKr3PMVDDsg8s=' 'sha256-V/ak/Htou7Pj+vfiOR2NnIep4Kqcz+zt/1xv4PiqkTQ=' 'sha256-nQuA5P84QQVVp+Xg8PDusI7NZ+aaeEUpnJKmtr2RG7U=' 'sha256-AgPFPIaQyACwOr4ULjG24TYoFzQweyBVFq4FmjGS8RQ=' 'sha256-l8ktCwfSoOkj8QHW/DI3Hf7cvAMtuKNdyGhahhR+LJM=' 'sha256-Y5hndPovIS+ErGewMMY1nEE5IEHeSnNSNxHHVUpP7Y0='; style-src 'sha256-QwYR1SYpEfYJ+GDDlLVom6f+W0UTbDbnCc5S2VxAyUo='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SG/Send deployment lab | AWS Platform</title>
+  <meta name="description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AWS Platform Sovereign Website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://aws.platform.sovereignweb.site/poc/send-lab/">
+  <meta property="og:title" content="SG/Send deployment lab | AWS Platform">
+  <meta property="og:description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
+  <meta property="og:image" content="https://aws.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AWS Platform Sovereign Website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SG/Send deployment lab | AWS Platform">
+  <meta name="twitter:description" content="Rehearse a release and review a short-lived agent request entirely in a local simulation.">
+  <meta name="twitter:image" content="https://aws.platform.sovereignweb.site/assets/share/card-1200x630.jpg">
+  <link rel="canonical" href="https://aws.platform.sovereignweb.site/poc/send-lab/">
+  <style>:root {
+  --ink: #142e35;
+  --muted: #506770;
+  --paper: #f2f5f4;
+  --line: #d7e0de;
+  --white: #fff;
+  --action: #00695c;
+  --hover: #004f45;
+  --foam: #dcf5ec;
+  --dark: #102e36;
+  --light: #c4e0de;
+  --signal: #99f1ca;
+  --orange: #ffb774;
+  --bad: #a03125;
+  --warning: #74440b;
+  --cream: #fff4e3;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+.shell {width:min(1180px,92%);margin:auto}
+.skip {position:absolute;left:-9999px}
+.skip:focus {left:1em;background:var(--white);padding:1em;z-index:2}
+:focus-visible {outline:3px solid #b95a00;outline-offset:4px}
+.row,.brand,.actions,.flow,.tabs {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row {justify-content:space-between}
+.bar {background:var(--dark);color:var(--white);padding:16px 0}
+.brand {font-weight:700;letter-spacing:-.03em;font-size:18px}
+.slash,.sub {font-weight:500;color:var(--light)}
+.mark,.symbol {display:grid;place-items:center;font:700 25px var(--mono);background:var(--orange);color:var(--ink);width:35px;height:35px;border-radius:9px}
+.tag {display:inline-block;color:var(--hover);background:var(--foam);font:bold 12px var(--mono);padding:7px 11px;border-radius:5px;text-transform:uppercase;letter-spacing:.06em}
+.bar .tag {background:transparent;border:1px solid var(--signal);color:var(--signal)}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(31px,4vw,46px);letter-spacing:-.055em;line-height:1.13;margin:.18em 0}
+h2 {font-size:21px;letter-spacing:-.035em}
+p {color:var(--muted);font-size:15px;margin:10px 0;overflow-wrap:anywhere}
+.heading {margin:32px 0 22px}
+.heading p {margin:0}
+.eyebrow,.mono {font:600 12px var(--mono);color:var(--action);letter-spacing:.07em}
+.eyebrow {text-transform:uppercase;letter-spacing:.12em}
+button,select {font:inherit;font-size:15px;min-height:44px;cursor:pointer;border-radius:8px;padding:10px 16px;border:1px solid transparent}
+button {background:var(--action);color:var(--white);font-weight:650}
+button:hover {background:var(--hover)}
+button:disabled {background:var(--line);color:#44585d;cursor:default}
+button.outline {border-color:#8ca5a2;color:var(--action);background:transparent}
+button.outline:hover {background:var(--foam)}
+button.plain {background:transparent;color:var(--white);text-decoration:underline;text-underline-offset:4px;padding:5px}
+.full {width:100%;margin-top:18px}
+.tabs {border-bottom:1px solid #c3d2d0;gap:28px;margin-bottom:20px}
+.tabs button {padding:10px 1px 12px;border:0;border-bottom:3px solid transparent;background:transparent;border-radius:0;color:var(--muted)}
+.tabs button[aria-current],.tabs button:hover {border-color:var(--action);color:var(--action)}
+.workspace {display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);align-items:start;gap:20px}
+.stack {display:grid;gap:18px;min-width:0}
+.card,.map {background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px;min-width:0;box-shadow:0 3px 6px #153d3605}
+label,legend {font-size:14px;font-weight:650;display:block;margin:15px 0 6px}
+select {width:100%;background:var(--white);border-color:#a9bcba;color:var(--ink);padding:9px 8px}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset {border:0;margin:15px 0 0;padding:0;min-width:0}
+legend {padding:0}
+.route {display:flex;gap:9px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+.route:has(:checked) {background:#effaf5;border-color:var(--action)}
+input {accent-color:var(--action);width:17px;height:17px}
+small {display:block;font-weight:400;color:var(--muted);font-size:13px}
+.map {background-color:var(--dark);background-image:radial-gradient(#86cfc220 1px,transparent 1px);background-size:16px 16px;color:var(--white);border:0}
+.map .eyebrow {color:var(--signal)}
+#status,.map small,.map p {color:var(--light);font:13px/1.5 var(--mono)}
+.map p {margin:0;padding-top:13px;border-top:1px solid #375a60}
+.flow {text-align:center;margin:22px auto;gap:0;flex-wrap:nowrap;justify-content:center}
+.flow div {min-width:19%;font-size:15px}
+.flow i {height:1px;background:#74b3ae;flex:auto;position:relative;margin-top:-40px}
+.flow i::after {content:'';position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--signal);border-right:1px solid var(--signal);transform:rotate(45deg)}
+.symbol {margin:0 auto 7px;background:#20484d;border:1px solid #488277;color:var(--signal);width:43px;height:43px}
+.flow div:nth-of-type(3) .symbol {color:var(--dark);background:var(--orange);border:0}
+.entry {display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere;font-size:14px}
+#changes .entry {grid-template-columns:17% 1fr}
+#changes .entry span,#rights .entry span {font:13px/1.6 var(--mono)}
+.good {color:var(--action)}
+.bad {color:var(--bad)}
+details {border-top:1px solid var(--line);padding:11px 0}
+summary {cursor:pointer;font-size:15px;font-weight:600;color:var(--action)}
+details[open] summary {margin-bottom:10px}
+pre {padding:15px;font:13px/1.65 var(--mono);max-height:310px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;background:var(--paper)}
+.warning,#notice,.clock {padding:13px 15px;border-radius:8px;color:var(--warning);font-size:14px;background:var(--cream);margin:8px 0 16px}
+.clock {background:var(--foam);color:var(--hover)}
+#clock {font:700 24px var(--mono)}
+.actions {gap:10px;margin-top:16px}
+ol {padding-left:24px;color:var(--muted)}
+li {padding:8px;overflow-wrap:anywhere}
+li::marker {color:var(--action);font-weight:bold}
+#journal {font:14px/1.6 var(--mono);white-space:pre-wrap}
+#report h3 {margin:24px 0 12px}
+footer {padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:870px) {
+  .workspace {grid-template-columns:1fr}
+  .card,.map {padding:18px}
+  .flow i {min-width:10px}
+  .flow div {min-width:21%}
+}
+@media(max-width:560px) {
+  .heading {margin-top:22px}
+  .brand {gap:7px;font-size:16px}
+  .brand .slash,.brand .sub {display:none}
+  .tabs {gap:0;justify-content:space-between}
+  .tabs button {font-size:12px}
+  .flow i {display:none}
+  .flow {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .entry,#changes .entry {grid-template-columns:1fr;gap:3px}
+  #changes .entry {grid-template-columns:24% 1fr}
+  .bar .tag {font-size:10px;padding:6px}
+  .bar .row {gap:7px}
+  .eyebrow {font-size:11px}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="bar">
+    <div class="shell row">
+      <span class="brand"><span class="mark" aria-hidden="true">λ</span> AWS Platform <span class="slash">/</span> <span class="sub">SG/Send</span></span>
+      <div class="row"><span class="tag">Offline twin</span><button id="reset" type="button" class="plain">Reset</button></div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="row heading">
+      <div><p class="eyebrow">Factory lab &nbsp; / &nbsp; Development</p>
+        <h1>Release the User Lambda</h1>
+        <p class="lede">Rehearse a change, then let one agent check it. Everything stays in this tab.</p></div>
+      <button id="login" type="button">Simulate Google sign-in</button>
+    </div>
+    <nav class="tabs" aria-label="Workspace">
+      <button id="deployTab" type="button" aria-current="page">01 &nbsp; Deployment</button>
+      <button id="accessTab" type="button">02 &nbsp; Agent access</button>
+      <button id="recordTab" type="button">03 &nbsp; Evidence</button>
+    </nav>
+    <p id="notice" role="status" hidden></p>
+    <div id="deployment" class="workspace">
+      <section class="card settings">
+        <h2>Target and build</h2>
+        <label for="account">Account</label>
+        <select id="account"><option value="twin-new">New account · empty</option><option value="twin-dev">Development · existing</option></select>
+        <label for="region">Region</label>
+        <select id="region"><option value="eu-west-2">London · eu-west-2</option><option value="eu-west-1">Ireland · eu-west-1</option><option value="us-east-1">N. Virginia · us-east-1</option></select>
+        <div class="pair">
+          <div><label for="release">Build fixture</label><select id="release"><option>r17</option><option selected>r18</option><option>r19</option></select></div>
+          <div><label for="memory">Memory</label><select id="memory"><option value="512">512 MB</option><option value="1024" selected>1024 MB</option><option value="1536">1536 MB</option></select></div>
+        </div>
+        <fieldset><legend>Execution path</legend>
+          <label class="route"><input type="radio" name="route" value="direct" checked><span><b>A &nbsp; Direct browser</b><small>SigV4 to CloudFormation</small></span></label>
+          <label class="route"><input type="radio" name="route" value="pipeline"><span><b>B &nbsp; Protected pipeline</b><small>Approved digest to runner</small></span></label>
+        </fieldset>
+        <label for="fault">Test scenario</label>
+        <select id="fault"><option value="none">Normal release</option><option value="health">Health check fails</option><option value="dependency">Append dependency missing</option><option value="digest">Artefact changed</option><option value="denied">IAM denies change</option></select>
+        <button id="inspect" type="button" class="outline full">Inspect and refresh plan</button>
+      </section>
+      <div class="stack">
+        <section class="map">
+          <div class="row"><span class="eyebrow">Regional infrastructure</span><span id="status"></span></div>
+          <div class="flow" role="group" aria-label="Proposed topology">
+            <div><span class="symbol" aria-hidden="true">↗︎</span><b id="source">Browser</b><small id="method">Local SigV4</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">◇</span><b>Stack</b><small>sws-send-dev</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">λ</span><b>User API</b><small id="alias">No alias</small></div>
+            <i aria-hidden="true"></i><div><span class="symbol" aria-hidden="true">≡</span><b>Storage</b><small>Private S3</small></div>
+          </div>
+          <p id="inventory"></p>
+        </section>
+        <section class="card" id="review">
+          <div class="row"><h2 id="planTitle">Review plan</h2><span id="checksum" class="mono"></span></div>
+          <p id="scope"></p>
+          <div id="changes"></div>
+          <details><summary>Review IAM permissions</summary><div id="permissions"></div></details>
+          <details><summary>Deployment definition and plan</summary><pre id="definition"></pre><button id="savePlan" type="button" class="outline">Save plan JSON</button></details>
+          <div id="gate" class="warning"></div>
+          <div class="actions">
+            <button id="onboard" type="button">Simulate onboarding</button>
+            <button id="approve" type="button" hidden>Approve simulated deployment</button>
+            <button id="rollback" class="outline" type="button" hidden>Review rollback</button>
+          </div>
+        </section>
+        <section class="card" id="progress" hidden>
+          <div class="row"><h2 id="runTitle">Deployment events</h2><span id="runState" class="tag"></span></div>
+          <ol id="events" aria-live="polite"></ol>
+          <div class="actions"><button type="button" id="next">Request verification</button><button type="button" id="again" class="outline">Plan another change</button></div>
+        </section>
+      </div>
+    </div>
+    <div id="access" class="workspace" hidden>
+      <section class="card settings">
+        <h2>Session request</h2>
+        <p id="accessTarget"></p>
+        <label for="agent">Simulated session</label><select id="agent"><option value="chatgpt">ChatGPT · QA</option><option value="claude">Claude · Lambda</option></select>
+        <label for="profile">Permission profile</label><select id="profile"><option value="verify">Deployment verifier</option><option value="metadata">Metadata reader</option></select>
+        <button id="request" type="button" class="full">Create request</button>
+        <p>One function version. Read-only for 15 minutes. The simulated broker returns selected fields and keeps credentials out of the session.</p>
+        <button id="return" type="button" class="outline">Back to deployment</button>
+      </section>
+      <section class="card">
+        <div class="row"><h2>Owner review</h2><span id="grantState" class="tag"></span></div>
+        <p id="instruction"></p>
+        <div id="rights"></div>
+        <details id="raw" hidden><summary>Machine-readable request</summary><pre id="requestJson"></pre><button id="saveRequest" type="button" class="outline">Save request JSON</button></details>
+        <div class="actions" id="decision" hidden><button type="button" id="allow">Approve 15 minutes</button><button type="button" class="outline" id="deny">Reject</button></div>
+        <div id="active" hidden>
+          <div class="row clock"><b>Time remaining</b><strong id="clock"></strong></div>
+          <label for="drift">Independent observation</label>
+          <select id="drift"><option value="none">Expected deployment</option><option value="version">Version mismatch</option><option value="health">Unhealthy endpoint</option><option value="errors">Unexpected errors</option></select>
+          <div class="actions"><button id="verify" type="button">Run verification</button><button type="button" class="outline" id="stop">Stop access</button><button type="button" class="outline" id="expire">Advance 15 min</button></div>
+        </div>
+        <div id="report"></div>
+      </section>
+    </div>
+    <section class="card" id="record" hidden>
+      <div class="row"><h2>Evidence journal</h2><button id="save" type="button">Save evidence JSON</button></div>
+      <p>Simulated events in UTC. The journal resets when this page closes. A JSON export includes reviewed plans and filtered reports.</p>
+      <ol id="journal"></ol>
+    </section>
+  </main>
+  <footer class="shell">Simulation only. No Google, AWS, GitHub or SG/Send connections. No real account, grant or release.</footer>
+  <script>// Plans: pure functions that turn what AWS holds now into what it will hold after the change.
+// No network here, so the same code is tested in CI and run in the page.
+(function (root) {
+  "use strict";
+
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function asList(v) { return v === undefined ? [] : Array.isArray(v) ? v : [v]; }
+
+  // iam.add_oidc_subjects: add subjects to the one statement whose condition lists plan.condition_key.
+  // Refuses if there is not exactly one such statement. Changes nothing else.
+  function addOidcSubjects(policy, plan) {
+    var after = clone(policy);
+    var found = [];
+    asList(after.Statement).forEach(function (st) {
+      Object.keys(st.Condition || {}).forEach(function (op) {
+        if (Object.prototype.hasOwnProperty.call(st.Condition[op], plan.condition_key)) found.push({ st: st, op: op });
+      });
+    });
+    if (found.length !== 1) throw new Error("expected one condition on " + plan.condition_key + ", found " + found.length);
+    var f = found[0];
+    if (!/^(ForAnyValue:)?String(Equals|Like)$/.test(f.op)) throw new Error("unexpected condition operator " + f.op);
+    var subs = asList(f.st.Condition[f.op][plan.condition_key]);
+    var added = plan.add.filter(function (s) { return subs.indexOf(s) < 0; });
+    if (!added.length) return { after: after, added: [], unchanged: true };
+    // A single value under a plain StringEquals becomes a list: IAM treats a list as "any of".
+    f.st.Condition[f.op][plan.condition_key] = plan.add.filter(function (s) { return added.indexOf(s) >= 0; }).concat(subs);
+    return { after: after, added: added, unchanged: false };
+  }
+
+  // iam.remove_oidc_subjects: remove subjects from that same statement. Refuses to remove the last one,
+  // and changes nothing else.
+  function removeOidcSubjects(policy, plan) {
+    var after = clone(policy), found = [];
+    asList(after.Statement).forEach(function (st) {
+      Object.keys(st.Condition || {}).forEach(function (op) {
+        if (Object.prototype.hasOwnProperty.call(st.Condition[op], plan.condition_key)) found.push({ st: st, op: op });
+      });
+    });
+    if (found.length !== 1) throw new Error("expected one condition on " + plan.condition_key + ", found " + found.length);
+    var f = found[0], subs = asList(f.st.Condition[f.op][plan.condition_key]);
+    var removed = subs.filter(function (s) { return plan.remove.indexOf(s) >= 0; });
+    if (!removed.length) return { after: after, removed: [], unchanged: true };
+    var kept = subs.filter(function (s) { return plan.remove.indexOf(s) < 0; });
+    if (!kept.length) throw new Error("refused: that would leave the role trusting no subject at all");
+    // Kept as a list even when one is left (IAM reads a list of one the same way), so the diff shows only the removal.
+    f.st.Condition[f.op][plan.condition_key] = Array.isArray(f.st.Condition[f.op][plan.condition_key]) ? kept : kept[0];
+    return { after: after, removed: removed, unchanged: false };
+  }
+
+  function apply(policy, plan) {
+    if (plan.action === "iam.add_oidc_subjects") return addOidcSubjects(policy, plan);
+    if (plan.action === "iam.remove_oidc_subjects") return removeOidcSubjects(policy, plan);
+    throw new Error("unknown plan action " + plan.action);
+  }
+
+  // Same content, whatever the order of object keys (IAM does not keep it); arrays keep their order.
+  // IAM stores a list of one as the bare value (["a"] reads back as "a"), so for policies the two are the same.
+  function canonical(x) {
+    if (Array.isArray(x)) return x.length === 1 ? canonical(x[0]) : "[" + x.map(canonical).join(",") + "]";
+    if (x && typeof x === "object") return "{" + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + canonical(x[k]); }).join(",") + "}";
+    return JSON.stringify(x);
+  }
+  function same(a, b) { return canonical(a) === canonical(b); }
+
+  // Line diff (longest common subsequence): [{ op: " " | "-" | "+", line }].
+  // norm(line), if given, decides which lines count as the same (the after line is shown).
+  function lineDiff(a, b, norm) {
+    var x = a.replace(/\r/g, "").split("\n"), y = b.replace(/\r/g, "").split("\n"), n = x.length, m = y.length, i, j;
+    var nx = norm ? x.map(norm) : x, ny = norm ? y.map(norm) : y;
+    var L = []; for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = nx[i] === ny[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = []; i = 0; j = 0;
+    while (i < n && j < m) {
+      if (nx[i] === ny[j]) { out.push({ op: " ", line: y[j] }); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) { out.push({ op: "-", line: x[i] }); i++; }
+      else { out.push({ op: "+", line: y[j] }); j++; }
+    }
+    for (; i < n; i++) out.push({ op: "-", line: x[i] });
+    for (; j < m; j++) out.push({ op: "+", line: y[j] });
+    return out;
+  }
+
+  // The CORS rule that lets this site list and open a bucket's objects, as a Cloud Control JSON patch.
+  // Adds one rule (Id sws-aws-platform) and keeps every rule already there; nothing if it is already present.
+  var CORS_ID = "sws-aws-platform";
+  function corsRule(origin) {
+    return { Id: CORS_ID, AllowedOrigins: [origin], AllowedMethods: ["GET", "HEAD"], AllowedHeaders: ["*"],
+      ExposedHeaders: ["ETag", "Content-Type", "Content-Length", "Last-Modified"], MaxAge: 3000 };
+  }
+  function corsPlan(props, origin) {
+    var before = (props && props.CorsConfiguration) || null;
+    var rules = (before && before.CorsRules) || [];
+    if (rules.some(function (r) { return r.Id === CORS_ID && (r.AllowedOrigins || []).indexOf(origin) >= 0; }))
+      return { unchanged: true, before: before, after: before, patch: [] };
+    var rule = corsRule(origin);
+    var after = { CorsRules: rules.concat([rule]) };
+    var patch = before && before.CorsRules ? [{ op: "add", path: "/CorsConfiguration/CorsRules/-", value: rule }]
+      : [{ op: "add", path: "/CorsConfiguration", value: { CorsRules: [rule] } }];
+    return { unchanged: false, before: before, after: after, patch: patch };
+  }
+
+  // Two templates are the same if they differ only in parameter Default lines (the download fills those in).
+  function sameTemplate(a, b) {
+    function norm(t) { return t.replace(/\r/g, "").split("\n").filter(function (l) { return !/^    Default: /.test(l); }).join("\n").trim(); }
+    return norm(a) === norm(b);
+  }
+
+  // The narrower change-set refusal (security.aws.a, controls for option A, 2b.3): until template v3.1 is in, the
+  // page never executes a change set on sws-aws-platform that changes either v2.2 role's policies, trust, managed
+  // policies or boundary, or that carries a Transform or a custom resource. Fails closed: a change to any other IAM
+  // resource (a policy could name the roles from outside them), a role added, removed or replaced, or a role
+  // modification AWS did not detail, is refused too. changes: [{ action, logicalId, physicalId, type, replacement,
+  // details: [{ attribute, name }] }] from DescribeChangeSet. Returns the reasons; none means it may be offered.
+  var V22_ROLES = { "sws-aws-platform-read": 1, "sws-aws-platform-change": 1, PlatformRead: 1, PlatformChange: 1 };
+  var GUARDED = { Policies: 1, AssumeRolePolicyDocument: 1, ManagedPolicyArns: 1, PermissionsBoundary: 1 };
+  // Reviewed exceptions (Dinis Cruz, 8 Dec 2026 ~03:25 UTC, in cl-2.aws.dev's session: change the page's guard so the
+  // Licence to Execute role is made from the site: "we need to be able to also make some of these changes for now on
+  // that main account. You don't want to be logging into the console"). Pinned by the SHA-256 of the exact template
+  // (normalised as sameTemplate does); for any other template nothing changes. Each allows only the listed IAM
+  // changes; every other rule above and below still applies, and anything not listed is refused as before.
+  // Reviewed: template v2.3a/v2.3b by cl-2.aws.iam gen 2 and cl-2.security gen 7 (Site__Agent__Security 866e1c4).
+  // Both pins removed once v2.3b was applied (Dinis ran v2.3a and v2.3b from this page, 8 Dec 2026 ~03:45 and ~03:58
+  // UTC; cl-2.security gen 7: "a pin that stays is a standing door"). Empty: the refusal applies to every template
+  // again. A future reviewed exception is added here with its own template hash, and removed once applied.
+  var REVIEWED = {};
+  function allowedByReview(c, allow) {
+    return (allow || []).some(function (a) {
+      if (c.logicalId !== a.logicalId || c.action !== a.action) return false;
+      if (a.type && c.type !== a.type) return false;
+      if (a.action === "Add") return true;
+      if (c.replacement && c.replacement !== "False") return false;
+      var d = c.details || [];
+      return d.length > 0 && d.every(function (x) { return x.attribute === "Properties" && a.props.indexOf(x.name) >= 0; });
+    });
+  }
+  // SHA-256 (hex) of a template's exact text (line endings normalised only). Default lines are NOT dropped here
+  // (cl-2.aws.iam gen 2: a Default could otherwise change the new role's trust under a matching hash).
+  function templateHash(t) {
+    var n = String(t || "").replace(/\r/g, "");
+    return globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(n)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  // The parameters a template declares (top-level Parameters block, two-space keys).
+  function templateParameters(t) {
+    var m = String(t || "").replace(/\r/g, "").match(/\nParameters:\n((?:  .*\n|\n)*)/);
+    return m ? (m[1].match(/^  ([A-Za-z0-9]+):/gm) || []).map(function (x) { return x.trim().replace(/:$/, ""); }) : [];
+  }
+  // previousKeys: the parameters the change set sends as UsePreviousValue. A reviewed exception holds only when every
+  // parameter the template declares is among them, so the trust (GoogleClientId, GoogleSub) stays the live stack's.
+  function refuseChangeSet(template, changes, hash, previousKeys) {
+    var why = [], t = String(template || ""), allow = hash && Object.prototype.hasOwnProperty.call(REVIEWED, hash) ? REVIEWED[hash] : null;
+    if (allow && !templateParameters(t).every(function (k) { return (previousKeys || []).indexOf(k) >= 0; })) allow = null;
+    if (/^Transform\s*:/m.test(t) || /"Transform"\s*:/.test(t)) why.push("the template has a Transform (a macro rewrites it before AWS runs it)");
+    if (/AWS::CloudFormation::(CustomResource|Macro)|Custom::|AWS::Serverless::/.test(t)) why.push("the template has a custom resource or macro");
+    (changes || []).forEach(function (c) {
+      var type = String(c.type || ""), name = c.logicalId + " (" + type + ")";
+      if (/^Custom::|^AWS::CloudFormation::(CustomResource|Macro)$/.test(type)) { why.push(name + " is a custom resource"); return; }
+      if (!/^AWS::IAM::/.test(type)) return;
+      if (allow && allowedByReview(c, allow)) return;
+      var platform = type === "AWS::IAM::Role" && (V22_ROLES[c.logicalId] || V22_ROLES[c.physicalId]);
+      if (!platform) { why.push(name + ": " + (c.action || "a change") + " to an IAM resource"); return; }
+      if (c.action !== "Modify") { why.push(name + ": " + (c.action || "an unknown action") + " of a platform role"); return; }
+      if (c.replacement && c.replacement !== "False") { why.push(name + ": replaced (replacement " + c.replacement + ")"); return; }
+      var d = c.details || [];
+      if (!d.length) { why.push(name + ": AWS did not say what changes"); return; }
+      d.forEach(function (x) {
+        if (x.attribute === "Properties" && (!x.name || GUARDED[x.name])) why.push(name + ": changes " + (x.name || "an unnamed property"));
+      });
+    });
+    return why;
+  }
+
+  root.Plans = { apply: apply, same: same, lineDiff: lineDiff, corsPlan: corsPlan, sameTemplate: sameTemplate, refuseChangeSet: refuseChangeSet, templateHash: templateHash, templateParameters: templateParameters, REVIEWED: REVIEWED };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+  <script>// AWS Signature Version 4, in the browser, with WebCrypto only. No SDK, no dependency.
+// The credentials passed in live in the page's memory and are never stored or sent anywhere
+// except as a signature to the AWS endpoint being called.
+(function (root) {
+  "use strict";
+  var enc = new TextEncoder();
+  var subtle = (root.crypto || globalThis.crypto).subtle;
+
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  function sha256(text) { return subtle.digest("SHA-256", enc.encode(text)).then(hex); }
+  function hmac(key, text) {
+    var k = typeof key === "string" ? enc.encode(key) : key;
+    return subtle.importKey("raw", k, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+      .then(function (ck) { return subtle.sign("HMAC", ck, enc.encode(text)); });
+  }
+  function uriEncode(s) {
+    return encodeURIComponent(s).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function canonicalQuery(search) {
+    if (!search) return "";
+    return search.replace(/^\?/, "").split("&").filter(Boolean).map(function (p) {
+      var i = p.indexOf("=");
+      var k = decodeURIComponent((i < 0 ? p : p.slice(0, i)).replace(/\+/g, " "));
+      var v = i < 0 ? "" : decodeURIComponent(p.slice(i + 1).replace(/\+/g, " "));
+      return [uriEncode(k), uriEncode(v)];
+    }).sort(function (a, b) {
+      return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0;
+    }).map(function (kv) { return kv[0] + "=" + kv[1]; }).join("&");
+  }
+
+  // The canonical URI: S3 encodes each path segment once; every other service encodes the path as sent, so a segment
+  // already percent-encoded on the wire (a Bedrock model id with ":" sent as %3A) is encoded again (%253A).
+  // A segment with no "%" comes out the same either way.
+  function canonicalPath(pathname, service) {
+    return pathname.split("/").map(function (s) { return service === "s3" ? uriEncode(decodeURIComponent(s)) : uriEncode(s); }).join("/") || "/";
+  }
+
+  // req: { method, url, headers: {}, body: string }; creds: { accessKeyId, secretAccessKey, sessionToken }
+  // Returns the headers to send (including Authorization). amzDate is for tests only.
+  function sign(req, creds, region, service, amzDate) {
+    var u = new URL(req.url);
+    var date = amzDate || new Date().toISOString().replace(/[:-]|\.\d{3}/g, "");
+    var day = date.slice(0, 8);
+    var headers = {};
+    Object.keys(req.headers || {}).forEach(function (k) { headers[k.toLowerCase()] = String(req.headers[k]).trim(); });
+    headers.host = u.host;
+    headers["x-amz-date"] = date;
+    if (creds.sessionToken) headers["x-amz-security-token"] = creds.sessionToken;
+    var scope = day + "/" + region + "/" + service + "/aws4_request";
+    var names, signed;
+    return sha256(req.body || "").then(function (bodyHash) {
+      if (service === "s3") headers["x-amz-content-sha256"] = bodyHash; // S3 requires the payload hash as a header
+      names = Object.keys(headers).sort();
+      var canonHeaders = names.map(function (n) { return n + ":" + headers[n].replace(/\s+/g, " ") + "\n"; }).join("");
+      signed = names.join(";");
+      var path = canonicalPath(u.pathname, service);
+      var canon = [req.method, path, canonicalQuery(u.search), canonHeaders, signed, bodyHash].join("\n");
+      return sha256(canon);
+    }).then(function (canonHash) {
+      var toSign = ["AWS4-HMAC-SHA256", date, scope, canonHash].join("\n");
+      return hmac("AWS4" + creds.secretAccessKey, day)
+        .then(function (k) { return hmac(k, region); })
+        .then(function (k) { return hmac(k, service); })
+        .then(function (k) { return hmac(k, "aws4_request"); })
+        .then(function (k) { return hmac(k, toSign); })
+        .then(function (sig) {
+          var out = {};
+          names.forEach(function (n) { if (n !== "host") out[n] = headers[n]; });
+          out.authorization = "AWS4-HMAC-SHA256 Credential=" + creds.accessKeyId + "/" + scope +
+            ", SignedHeaders=" + signed + ", Signature=" + hex(sig);
+          return out;
+        });
+    });
+  }
+
+  root.SigV4 = { sign: sign, canonicalPath: canonicalPath };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+  <script>// LambdaApi: Lambda's read calls as plain objects (design 03, part 1), over the same send as S3Api: REST JSON,
+// API version 2015-03-31. Reads only; never sees credentials; cannot tell AWS from the twin.
+//
+//   var api = LambdaApi(send);
+//   api.functions(region, { next, max })  -> { items: [fn], next }   ListFunctions, one page (Marker / NextMarker)
+//   api.function(region, name)            -> fn                      GetFunctionConfiguration (name or ARN)
+//   fn = { name, arn, region, runtime, handler, role, description, memory, timeout, codeSize, codeSha256, modified,
+//          version, state, packageType, architectures }   (role is the execution role's ARN; values as AWS gives them)
+//   LambdaApi.all = ApiAll (site/api/all.js), to drain functions() with a cap.
+//
+// Errors: an Error whose message is "Code: Message", with .code and .status (code from x-amzn-errortype or the
+// body); a CORS TypeError passes through unchanged.
+(function (root) {
+  "use strict";
+  var REGION_RE = /^[a-z]{2}(-[a-z]+)+-\d$/;
+  function fail(code, message, status) { var e = new Error(code + ": " + message); e.code = code; e.status = status; return e; }
+  function shape(f, region) {
+    var r = /^arn:aws:lambda:([a-z0-9-]+):/.exec(f.FunctionArn || "");
+    return { name: f.FunctionName, arn: f.FunctionArn, region: r ? r[1] : region, runtime: f.Runtime || null, handler: f.Handler || null,
+      role: f.Role || null, description: f.Description || "", memory: f.MemorySize, timeout: f.Timeout, codeSize: f.CodeSize,
+      codeSha256: f.CodeSha256 || null, modified: f.LastModified || null, version: f.Version || null, state: f.State || null,
+      packageType: f.PackageType || null, architectures: f.Architectures || [] };
+  }
+  function LambdaApi(send) {
+    if (typeof send !== "function") throw new TypeError("LambdaApi needs a send function");
+    function get(region, path) {
+      if (!REGION_RE.test(String(region))) return Promise.reject(new TypeError("not an AWS region: " + region)); // it goes into a signed host name
+      var url = "https://lambda." + region + ".amazonaws.com" + path;
+      return send({ service: "lambda", region: region, method: "GET", url: url, headers: {}, body: "" }).then(function (r) {
+        if (r.ok) return r.json();
+        return r.text().then(function (t) {
+          var j = {}; try { j = JSON.parse(t); } catch (e) { /* not JSON */ }
+          var code = String(r.headers.get("x-amzn-errortype") || j.__type || j.Type || "HTTP " + r.status).split(":")[0].split("#").pop();
+          throw fail(code, j.Message || j.message || "no message", r.status);
+        });
+      });
+    }
+    function functions(region, opts) {
+      opts = opts || {};
+      var q = [];
+      if (opts.next) q.push("Marker=" + encodeURIComponent(opts.next));
+      if (opts.max) q.push("MaxItems=" + Math.min(Math.max(1, opts.max | 0), 50));
+      return get(region, "/2015-03-31/functions/" + (q.length ? "?" + q.join("&") : "")).then(function (j) {
+        return { items: (j.Functions || []).map(function (f) { return shape(f, region); }), next: j.NextMarker || null };
+      });
+    }
+    function fn(region, name) {
+      return get(region, "/2015-03-31/functions/" + encodeURIComponent(name) + "/configuration").then(function (f) { return shape(f, region); });
+    }
+    return { functions: functions, "function": fn };
+  }
+  LambdaApi.all = function (page, opts) { return root.ApiAll(page, opts); };
+  root.LambdaApi = LambdaApi;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+  <script>// A deterministic plan over synthetic regional releases. No account IDs or credentials.
+(function (root) {
+  'use strict';
+  const { Plans } = root;
+  const name = 'sg-send-user--dev';
+  const runtime = 'python3.13';
+  const stack = 'sws-send-dev';
+  const regions = ['eu-west-2', 'eu-west-1', 'us-east-1'];
+  const releases = ['r17', 'r18', 'r19'];
+  const files = Object.fromEntries(releases.map(key => [key, 'OFFLINE fixture ' + key + ' / User Lambda']));
+  const hash = text => Plans.templateHash(text);
+  const freeze = value => {
+    if (value && typeof value === 'object') {
+      Object.values(value).forEach(freeze);
+      Object.freeze(value);
+    }
+    return value;
+  };
+  function ensure(condition, reason) {
+    if (!condition) throw new Error(reason);
+  }
+  function validate(account, region) {
+    ensure(['twin-new', 'twin-dev'].includes(account) && regions.includes(region), 'Unknown deployment scope');
+  }
+  async function release(key, region) {
+    ensure(releases.includes(key) && regions.includes(region), 'Unknown release or region');
+    return { release: key, key: 'releases/' + region + '/user/' + key + '.zip',
+      objectVersion: 'fixture-' + key, sha256: await hash(files[key]) };
+  }
+  const resource = (logicalId, type, action) => ({ logicalId, type: 'AWS::' + type, action });
+  function changes(action, version) {
+    if (action === 'unchanged') return [];
+    const list = [];
+    if (action === 'install') {
+      list.push(resource('VaultStorage', 'S3::Bucket', 'Add'), resource('FunctionLogs', 'Logs::LogGroup', 'Add'));
+    }
+    if (action !== 'rollback') {
+      list.push(resource('User', 'Lambda::Function', action === 'install' ? 'Add' : 'Modify'),
+        resource('Revision' + version, 'Lambda::Version', 'Add'));
+    }
+    list.push(resource('Serving', 'Lambda::Alias', action === 'install' ? 'Add' : 'Modify'));
+    if (action === 'install') list.push(resource('PrivateURL', 'Lambda::Url', 'Add'));
+    return list;
+  }
+  // The same inventory and definition must yield the same plan and digest.
+  async function plan(inventory, selection) {
+    const { account, region, current, previous, serial, ready, revision } = inventory;
+    validate(account, region);
+    const { route, release: key, memory, rollback } = selection;
+    ensure(['direct', 'pipeline'].includes(route) && [512, 1024, 1536].includes(memory), 'Unknown route or memory');
+    ensure(rollback === undefined || typeof rollback === 'boolean', 'Invalid rollback flag');
+    ensure(!rollback || previous, 'No previously healthy version');
+    const artifact = await release(rollback ? previous.artifact.release : key, region);
+    const same = current && current.artifact.sha256 === artifact.sha256 && current.memory === memory;
+    const action = rollback ? 'rollback' : !current ? 'install' : same ? 'unchanged' : 'update';
+    const next = rollback ? previous : same ? current : { artifact, memory, version: String(serial + 1) };
+    const definition = { schema: 'send-lab/deployment/0.1', simulated: true, account, region, stack, name,
+      runtime, architecture: 'x86_64', urlAuth: 'AWS_IAM', alias: 'serving', storage: 'private-retained',
+      dependencies: 'regional-zip-loader', admin: 'separate-private-fixture', ...next };
+    const diff = changes(action, next.version);
+    const blockers = Plans.refuseChangeSet('', diff);
+    if (!ready) blockers.push('Onboard the account first. A separate owner step supplies the roles, private Admin dependency and regional artefacts.');
+    const permissions = [
+      [route === 'direct' ? 'Browser change role' : 'Pipeline role via OIDC', 'cloudformation:CreateChangeSet, DescribeChangeSet, ExecuteChangeSet, DescribeStacks, DescribeStackEvents on sws-send-dev. Pass only the dedicated stack role.'],
+      ['Stack role', action === 'rollback' ? 'Read the retained version and update only the serving alias.' :
+        'Manage the listed function, version, alias and IAM-only URL. Pass only its runtime role. Read the pinned build. Scope S3 and log setup to this stack.'],
+      ['Runtime role', 'Write function logs, read the pinned dependencies and use the dedicated app storage. Keep Admin data separate.'],
+      ['Smoke runner', 'Invoke this version and its IAM-only URL for synthetic checks. No deployment or IAM rights.']
+    ];
+    const details = { definition, action, route, inventoryRevision: revision, current, changes: diff, permissions, blockers };
+    return freeze({ ...details, id: await hash(JSON.stringify(details)) });
+  }
+  // Browser route signs a real Query API request shape. No transport to AWS exists here.
+  async function direct(plan, log) {
+    const { region, stack } = plan.definition;
+    const body = new URLSearchParams({ Action: 'ExecuteChangeSet', Version: '2010-05-15',
+      StackName: stack, ChangeSetName: 'review-' + plan.id, ClientRequestToken: plan.id }).toString();
+    const headers = await root.SigV4.sign({ method: 'POST', body,
+      url: 'https://cloudformation.' + region + '.amazonaws.com/',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' } },
+    { accessKeyId: 'SIMULATION', secretAccessKey: 'offline', sessionToken: 'twin' }, region, 'cloudformation');
+    ensure(headers.authorization.includes('/' + region + '/cloudformation/aws4_request'), 'Signing failed');
+    await log('Browser signed ExecuteChangeSet locally with dummy inputs. Transport intercepted.');
+    return { kind: 'direct', changeSet: 'review-' + plan.id };
+  }
+  // Trusted-runner seam. Only a reviewed immutable plan reference crosses it.
+  function job(plan) {
+    return { workflow: 'send-lab-only', planId: plan.id, environment: plan.definition.account, region: plan.definition.region };
+  }
+  async function pipeline(plan, log) {
+    const dispatch = job(plan);
+    await log('Queued a simulated job for the approved plan digest.');
+    const expected = await hash(JSON.stringify(Object.fromEntries(Object.entries(plan).filter(([k]) => k !== 'id'))));
+    ensure(dispatch.planId === expected, 'Runner rejected the plan digest');
+    await log('Runner matched the digest and simulated an OIDC exchange for the change role.');
+    return { kind: 'pipeline', dispatch };
+  }
+  // A disposable byte round trip exercises the acceptance contract only. This is
+  // intentionally independent of the SG/Send transport, encryption and vault store.
+  function smoke(fault) {
+    const fixture = new Map();
+    const payload = crypto.getRandomValues(new Uint8Array(32));
+    const health = fault === 'health' ? 'unavailable' : 'ok';
+    const limit = fault === 'dependency' ? 0 : 4096;
+    ensure(health === 'ok', 'Candidate failed GET /api/info/health. Alias unchanged.');
+    ensure(limit >= payload.length, 'Append dependency unavailable. Alias unchanged.');
+    fixture.set('test-only/1', payload.slice());
+    ensure(fixture.get('test-only/1').every((byte, i) => byte === payload[i]), 'Read-back mismatch');
+  }
+  function createTwin() {
+    const states = new Map();
+    const issued = new WeakMap();
+    async function state(account, region) {
+      validate(account, region);
+      const key = account + '/' + region;
+      if (!states.has(key)) {
+        const ready = account === 'twin-dev';
+        const current = ready ? { version: '17', artifact: await release('r17', region), memory: 512 } : null;
+        if (!states.has(key)) states.set(key, { account, region, ready, current, previous: null,
+          serial: ready ? 17 : 0, revision: 0, busy: false });
+      }
+      return states.get(key);
+    }
+    async function onboard(account, region) {
+      const s = await state(account, region);
+      ensure(!s.busy && !s.ready, 'Already onboarded');
+      s.ready = true;
+      s.revision++;
+    }
+    async function inspect(account, region) {
+      const s = await state(account, region);
+      return freeze(structuredClone(s));
+    }
+    async function prepare(account, region, selection) {
+      const inventory = await inspect(account, region);
+      const prepared = await plan(inventory, selection);
+      issued.set(prepared, { selection: structuredClone(selection), account, region });
+      return prepared;
+    }
+    async function execute(prepared, approval, fault = 'none', log = async () => {}) {
+      const ref = issued.get(prepared);
+      ensure(ref && approval === prepared.id, 'A fresh approval for this exact plan is required');
+      ensure(!prepared.blockers.length && prepared.action !== 'unchanged', 'Plan cannot run');
+      ensure(['none', 'digest', 'health', 'denied', 'dependency'].includes(fault), 'Unknown test scenario');
+      issued.delete(prepared);
+      const s = await state(ref.account, ref.region);
+      ensure(!s.busy && s.revision === prepared.inventoryRevision, 'Inventory changed. Review again.');
+      s.busy = true;
+      try {
+        ensure((await plan(s, ref.selection)).id === prepared.id, 'Plan changed');
+        const d = prepared.definition;
+        const payload = files[d.artifact.release] + (fault === 'digest' ? 'changed' : '');
+        ensure(await hash(payload) === d.artifact.sha256, 'Artefact digest mismatch. Execution refused.');
+        await log('Verified the pinned fixture and inventory revision.');
+        const route = await (prepared.route === 'direct' ? direct : pipeline)(prepared, log);
+        ensure(fault !== 'denied', 'Change role refused execution. No promotion.');
+        if (prepared.action !== 'rollback') s.serial++;
+        await log('Staged v' + d.version + '. Existing traffic stays on its current version.');
+        smoke(fault);
+        await log('Health and append limits passed. Disposable append and read-back matched in memory.');
+        s.previous = s.current;
+        s.current = { artifact: d.artifact, memory: d.memory, version: d.version };
+        return { route, version: d.version, status: 'promoted' };
+      } finally {
+        s.revision++;
+        s.busy = false;
+      }
+    }
+    async function observe(account, region, fault = 'none') {
+      ensure(['none', 'errors', 'health', 'version'].includes(fault), 'Unknown observation');
+      const s = await inspect(account, region);
+      ensure(s.current, 'No serving version');
+      // Exercise the platform parser. A real broker would project these fields before delivery.
+      const digest = s.current.artifact.sha256;
+      const code = btoa(String.fromCharCode(...digest.match(/../g).map(x => parseInt(x, 16))));
+      const api = root.LambdaApi(async req => {
+        ensure(req.region === region && req.method === 'GET' && req.url.endsWith('/' + name + '%3Aserving/configuration'), 'Unexpected request');
+        return Response.json({ FunctionName: name, Version: fault === 'version' ? '0' : s.current.version, Runtime: runtime, CodeSha256: code });
+      });
+      const fn = await api.function(region, name + ':serving');
+      return { account, region: fn.region, name: fn.name, runtime: fn.runtime, version: fn.version,
+        digest: [...atob(fn.codeSha256)].map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join(''),
+        stack: true, storage: true, health: fault === 'health' ? 'failed' : 'ok', limits: true, errors: fault === 'errors' ? 2 : 0 };
+    }
+    return { inspect, onboard, prepare, execute, observe };
+  }
+  root.SendDeployment = { createTwin, plan };
+})(globalThis);
+</script>
+  <script>// Offline simulation of a filtered, read-only verifier. The session label is public.
+// Object identity stands in for the broker's private ledger in this one page.
+// A real broker would have to authenticate both parties, prove session key possession,
+// validate the licence and current ledger, and use its own clock and AWS observations.
+(function (root) {
+  'use strict';
+
+  const lifetime = 900_000;
+  const pending = new WeakMap();
+  const grants = new WeakMap();
+  const targets = ['account', 'region', 'name', 'version', 'digest', 'runtime'];
+  const metrics = ['stack', 'storage', 'health', 'limits', 'errors'];
+
+  function requireThat(ok, reason) {
+    if (!ok) throw new Error(reason);
+  }
+
+  function id() {
+    const random = root.crypto.getRandomValues(new Uint8Array(16));
+    return Array.from(random, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function clock(now) {
+    requireThat(Number.isSafeInteger(now) && now >= 0 && now <= 8.64e15 - lifetime, 'Invalid clock');
+    return new Date(now).toISOString();
+  }
+
+  // Accept only the twin's small data records. Never copy a raw Lambda, log or HTTP response.
+  function fields(input, names) {
+    requireThat(input && typeof input === 'object' && Object.getPrototypeOf(input) === Object.prototype
+      && Reflect.ownKeys(input).length === names.length, 'Unexpected record shape');
+    const result = {};
+    for (const name of names) {
+      const field = Object.getOwnPropertyDescriptor(input, name);
+      requireThat(field && Object.hasOwn(field, 'value'), 'Expected a data field');
+      result[name] = field.value;
+    }
+    return Object.freeze(result);
+  }
+
+  function request(input, agent, profile, now) {
+    const target = fields(input, targets);
+    const { account, region, name, version, digest, runtime } = target;
+    requireThat(['twin-new', 'twin-dev'].includes(account)
+      && ['eu-west-2', 'eu-west-1', 'us-east-1'].includes(region)
+      && name === 'sg-send-user--dev' && runtime === 'python3.13'
+      && typeof version === 'string' && /^[1-9][0-9]{0,9}$/.test(version)
+      && typeof digest === 'string' && /^[0-9a-f]{64}$/i.test(digest), 'Unsupported twin target');
+    requireThat(['claude', 'chatgpt'].includes(agent), 'Unknown simulated agent');
+    requireThat(['metadata', 'verify'].includes(profile), 'Unknown read profile');
+
+    const base = account + '/' + region + '/';
+    const fn = base + 'function/' + name + ':' + version;
+    const operations = ['Read version, runtime and code digest'];
+    const resources = [fn];
+    if (profile === 'verify') {
+      operations.push('Check stack status', 'Check storage binding', 'GET /api/info/health',
+        'GET /api/vault/append/limits', 'Read aggregate error count');
+      resources.push(base + 'stack/sws-send-dev', base + 'binding/sws-send-dev/vault',
+        fn + '/api/info/health', fn + '/api/vault/append/limits', fn + '/metrics/errors');
+    }
+
+    // Deliberately incompatible with licence-to-execute/request/0.1.
+    const req = Object.freeze({
+      schema: 'send-lab/request/0.1', simulated: true, request_id: id(),
+      agent: agent === 'chatgpt' ? 'cg-1.aws.qa@dinis' : 'cl-8.aws.lambda@dinis',
+      session: agent + '-' + id(), profile, target,
+      task: 'SG/Send User Lambda deployment rehearsal',
+      purpose: profile === 'metadata' ? 'Compare published function metadata' : 'Verify the release and its health',
+      operations: Object.freeze(operations), resources: Object.freeze(resources),
+      duration_seconds: lifetime / 1000, created_at: clock(now), expires_at: clock(now + lifetime)
+    });
+    pending.set(req, now);
+    return req;
+  }
+
+  function decide(req, approved, now) {
+    requireThat(pending.has(req), 'Unknown or already decided request');
+    requireThat(typeof approved === 'boolean', 'Explicit decision required');
+    const decided = clock(now);
+    const created = pending.get(req);
+    requireThat(now >= created, 'Decision before request');
+    pending.delete(req);
+    requireThat(now < created + lifetime, 'Request expired');
+    const grant = Object.freeze({
+      simulated: true, request: req, approved, decided_at: decided,
+      expires_at: approved ? clock(now + lifetime) : decided
+    });
+    grants.set(grant, { state: approved ? 'active' : 'rejected', last: now, end: now + lifetime });
+    return grant;
+  }
+
+  function status(grant, now) {
+    const entry = grants.get(grant);
+    requireThat(entry, 'Unknown grant');
+    clock(now);
+    if (entry.state !== 'active') return entry.state;
+    requireThat(now >= entry.last, 'Clock moved backwards');
+    entry.last = now;
+    if (now >= entry.end) entry.state = 'expired';
+    return entry.state;
+  }
+
+  function revoke(grant, now) {
+    requireThat(status(grant, now) === 'active', 'Only active grants can be stopped');
+    const entry = grants.get(grant);
+    entry.state = 'revoked';
+    const stopped = Object.freeze({ ...grant, revoked_at: clock(now) });
+    grants.set(stopped, entry); // Existing handles stop too.
+    return stopped;
+  }
+
+  function verify(grant, session, observed, now) {
+    requireThat(status(grant, now) === 'active', 'Grant is inactive');
+    const req = grant.request;
+    requireThat(session === req.session, 'Wrong session');
+    const expected = req.target;
+    const actual = fields(observed, targets.concat(metrics));
+    requireThat(['account', 'region', 'name'].every(k => actual[k] === expected[k]), 'Outside the approved scope');
+
+    // Only fixed labels and already approved values may cross this boundary.
+    const checks = [];
+    function check(name, ok, detail) {
+      checks.push(Object.freeze({ name, ok, detail: ok ? detail : 'Expected result missing or different' }));
+    }
+    check('Function', true, expected.name);
+    check('Version', actual.version === expected.version, expected.version);
+    check('Runtime', actual.runtime === expected.runtime, expected.runtime);
+    check('Code digest', actual.digest === expected.digest, 'SHA-256 matches');
+    if (req.profile === 'verify') {
+      check('Stack', actual.stack === true, 'Ready');
+      check('Storage', actual.storage === true, 'Binding present');
+      check('Health', actual.health === 'ok', 'GET /api/info/health returned ok');
+      check('Append limits', actual.limits === true, 'Limits response validated');
+      check('Lambda errors', actual.errors === 0, 'Zero in the sample window');
+    }
+    return Object.freeze({
+      schema: 'send-lab/evidence/0.1', simulated: true,
+      request_id: req.request_id, agent: req.agent, session, profile: req.profile,
+      target: expected, checked_at: clock(now), expires_at: grant.expires_at,
+      ok: checks.every(c => c.ok), checks: Object.freeze(checks)
+    });
+  }
+
+  root.SendVerifier = Object.freeze({ request, decide, status, verify, revoke });
+})(globalThis);
+</script>
+  <script>// Presentation and local clock. Deployment and verifier have no DOM dependency.
+(function () {
+  'use strict';
+  const twin = SendDeployment.createTwin();
+  const $ = id => document.getElementById(id);
+  const value = id => $(id).value;
+  const show = (id, visible) => { $(id).hidden = !visible; };
+  const put = (id, text) => { $(id).textContent = text; };
+  const json = data => JSON.stringify(data, null, 2);
+  const el = (tag, text, cls = '') => {
+    const element = document.createElement(tag);
+    element.className = cls;
+    element.textContent = text;
+    return element;
+  };
+  const journal = [];
+  const exports = { simulated: true, events: journal, plans: [], requests: [], reports: [] };
+  let owner = false, running = false, offset = 0, sequence = 0;
+  let plan, inventory, request, grant, target, busy = false;
+  const now = () => Date.now() + offset;
+  const scope = () => [value('account'), value('region')];
+  const status = () => grant && SendVerifier.status(grant, now());
+  function note(message) {
+    show('notice', !!message);
+    put('notice', message);
+  }
+  function event(message, area = scope().join("/")) {
+    const time = new Date(now()).toISOString();
+    journal.push({ time, scope: area, message });
+    $('journal').prepend(el('li', time.slice(11, 19) + ' UTC   ' + area + '   ' + message));
+  }
+  function save(name, data) {
+    const url = URL.createObjectURL(new Blob([json(data)], { type: 'application/json' }));
+    const a = el('a', name);
+    a.href = url;
+    a.download = 'simulated-' + name + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function on(id, fn, type = 'click') {
+    $(id).addEventListener(type, async () => {
+      try { note(''); await fn(); }
+      catch (error) { note(error.message); }
+    });
+  }
+  function row(container, label, detail, tone = '') {
+    const box = el('div', '', 'entry');
+    box.append(el('b', label, tone), el('span', detail));
+    $(container).append(box);
+  }
+  function panel(active) {
+    for (const [id, tab] of [['deployment', 'deployTab'], ['access', 'accessTab'], ['record', 'recordTab']]) {
+      show(id, id === active);
+      if (active === id) $(tab).setAttribute('aria-current', 'page');
+      else $(tab).removeAttribute('aria-current');
+    }
+    if (active === 'access') renderAccess();
+    document.querySelector('.tabs').scrollIntoView({ block: 'nearest' });
+  }
+  function lock(yes) {
+    running = yes;
+    document.querySelectorAll('.settings select, .settings input, .settings button, #onboard, #accessTab, #approve, #rollback, #reset')
+      .forEach(control => { control.disabled = yes; });
+  }
+  function clearAccess() {
+    if (status() === 'active') {
+      SendVerifier.revoke(grant, now());
+      event('Stopped ' + grant.request.request_id + ' before replanning.', target.account + '/' + target.region);
+    }
+    grant = request = undefined;
+    $('report').replaceChildren();
+  }
+  function displayInventory() {
+    const { current, ready, account, region } = inventory;
+    put('status', region + '  /  ' + account);
+    put('alias', current ? 'Serving v' + current.version : 'No alias');
+    target = current && { account, region, name: 'sg-send-user--dev', version: current.version,
+      digest: current.artifact.sha256, runtime: 'python3.13' };
+    put('inventory', !ready ? 'Missing roles, regional artefacts and a private Admin dependency.' :
+      (current ? current.artifact.release + ' · ' + current.memory + ' MB · Healthy fixture' : 'No stack yet') +
+      '   /   Roles, regional builds and private Admin fixture ready.');
+  }
+  async function refresh(rollback = false) {
+    if (running) return;
+    const tick = ++sequence;
+    plan = undefined;
+    clearAccess();
+    $('approve').disabled = true;
+    $('accessTab').disabled = true;
+    const [account, region] = scope();
+    const route = document.querySelector('input[name="route"]:checked').value;
+    const selected = { release: value('release'), memory: +value('memory'), route, rollback };
+    const snapshot = await twin.inspect(account, region);
+    const result = await twin.prepare(account, region, selected);
+    if (tick !== sequence) return;
+    inventory = snapshot;
+    plan = result;
+    const d = plan.definition;
+    displayInventory();
+    put('source', route === 'direct' ? 'Browser' : 'Pipeline');
+    put('method', route === 'direct' ? 'Local SigV4' : 'OIDC fixture');
+    put('checksum', 'SHA-256  ' + plan.id.slice(0, 12));
+    put('planTitle', ({ install: 'Fresh installation', update: 'Update release', unchanged: 'Already current', rollback: 'Rollback preview' })[plan.action]);
+    put('scope', [d.name, d.artifact.release, d.memory + ' MB', d.runtime, d.architecture, 'IAM-only URL'].join(' · '));
+    $('changes').replaceChildren();
+    if (inventory.current) row('changes', 'Serving alias', 'v' + inventory.current.version + ' → v' + d.version);
+    for (const item of plan.changes) row('changes', item.action, item.logicalId + '  ·  ' + item.type, 'good');
+    $('permissions').replaceChildren();
+    for (const [role, rights] of plan.permissions) row('permissions', role, rights);
+    put('definition', json(plan));
+    show('review', true);
+    show('progress', false);
+    show('onboard', !inventory.ready);
+    $('onboard').disabled = !owner;
+    show('approve', inventory.ready && plan.action !== 'unchanged');
+    $('approve').disabled = !owner || !!plan.blockers.length;
+    $('accessTab').disabled = false;
+    put('approve', rollback ? 'Approve simulated rollback' : 'Approve simulated deployment');
+    show('rollback', !!inventory.previous);
+    put('rollback', rollback ? 'Cancel rollback' : 'Review rollback');
+    const hint = !owner ? 'Simulate sign-in above to continue. ' : '';
+    put('gate', hint + (plan.blockers.join(' ') || (plan.action === 'unchanged' ?
+      'No changes. Select a different build or review agent access.' :
+      (rollback ? 'Restore the last healthy version. Stored data stays in place.' :
+        'Approval covers only this plan. The private Admin service is a prerequisite.'))));
+    event('Inspected ' + plan.action + ' plan ' + plan.id.slice(0, 12) + ' via ' + route + '.');
+  }
+  async function run() {
+    if (!owner || running || !plan || plan.blockers.length) return;
+    const approved = plan;
+    clearAccess();
+    lock(true);
+    exports.plans.push(approved);
+    show('review', false);
+    show('progress', true);
+    $('progress').scrollIntoView({ block: 'center' });
+    show('next', false);
+    show('again', false);
+    $('events').replaceChildren();
+    put('runTitle', 'Deployment events');
+    put('runState', 'Running');
+    const log = async text => {
+      event(text);
+      $('events').append(el('li', text));
+      await new Promise(resolve => setTimeout(resolve, 180));
+    };
+    try {
+      await log('Owner approved ' + approved.id.slice(0, 12) + ' · scenario ' + value('fault') + '.');
+      const result = await twin.execute(approved, approved.id, value('fault'), log);
+      await log('Serving alias now points to v' + result.version + '.');
+      put('runState', 'Passed');
+      show('next', true);
+    } catch (error) {
+      await log(error.message);
+      put('runState', 'Stopped');
+      put('runTitle', 'Release did not complete');
+    } finally {
+      inventory = await twin.inspect(...scope());
+      displayInventory();
+      lock(false);
+      show('again', true);
+      plan = undefined;
+    }
+  }
+  function renderAccess() {
+    const state = status();
+    const pending = request && !grant && now() < Date.parse(request.expires_at);
+    const active = state === 'active';
+    put('grantState', state || (request ? (pending ? 'Pending' : 'Expired') : 'No grant'));
+    put('accessTarget', target ? [target.account, target.region, target.name + ':v' + target.version].join(' / ') : 'No serving version here.');
+    $('request').disabled = !target || active || !!pending;
+    $('agent').disabled = $('profile').disabled = active || !!pending;
+    show('decision', !!pending);
+    show('active', active);
+    show('raw', !!request);
+    $('allow').disabled = $('deny').disabled = !owner;
+    $('rights').replaceChildren();
+    if (!request) {
+      put('instruction', target ? 'Create a request to inspect the exact permissions before deciding.' :
+        'Deploy a release first or select the existing development account.');
+      return;
+    }
+    put('instruction', request.purpose + '. ' + (!owner ? 'Simulate Google sign-in to review. ' : '') +
+      'No access to raw logs, environment variables, customer data or vault contents.');
+    row('rights', 'Agent', request.agent);
+    row('rights', 'Session', request.session);
+    row('rights', 'Duration', '900 seconds from approval');
+    request.operations.forEach((op, i) => row('rights', op, request.resources[i]));
+    put('requestJson', json(request));
+    $('drift').querySelectorAll('option').forEach(option => {
+      option.disabled = request.profile === 'metadata' && ['health', 'errors'].includes(option.value);
+    });
+    if (active) updateClock();
+  }
+  function updateClock() {
+    if (status() === 'active') {
+      const seconds = Math.ceil((Date.parse(grant.expires_at) - now()) / 1000);
+      put('clock', Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'));
+    } else if (!$('active').hidden || (!$('decision').hidden && request && now() >= Date.parse(request.expires_at))) {
+      event('Access window closed.');
+      renderAccess();
+    }
+  }
+  function decide(approved) {
+    if (!owner) return;
+    grant = SendVerifier.decide(request, approved, now());
+    event(request.request_id + (approved ? ' approved until ' + grant.expires_at : ' rejected.'));
+    renderAccess();
+  }
+  async function verify() {
+    const issued = grant;
+    const observed = await twin.observe(...scope(), value('drift'));
+    const report = SendVerifier.verify(issued, issued.request.session, observed, now());
+    exports.reports.push(report);
+    const heading = report.ok ? 'Checks passed' : 'Review required';
+    event(heading + ' for ' + report.request_id + '.');
+    $('report').replaceChildren(el('h3', heading));
+    for (const check of report.checks) row('report', (check.ok ? 'Pass · ' : 'Fail · ') + check.name, check.detail, check.ok ? 'good' : 'bad');
+    const button = el('button', 'View evidence', 'outline');
+    button.type = 'button';
+    button.onclick = () => panel('record');
+    $('report').append(button);
+    $('report').scrollIntoView({ block: 'nearest' });
+  }
+  on('login', async () => {
+    owner = true;
+    put('login', 'Owner signed in · simulated');
+    $('login').disabled = true;
+    event('Simulated Google owner authenticated.');
+    if (plan) {
+      $('onboard').disabled = false;
+      $('approve').disabled = !!plan.blockers.length;
+      put('gate', $('gate').textContent.replace('Simulate sign-in above to continue. ', ''));
+    }
+    if (!$('access').hidden) renderAccess();
+    if (!$('deployment').hidden && plan) $('review').scrollIntoView({ block: 'nearest' });
+  });
+  on('reset', () => location.reload());
+  on('deployTab', () => panel('deployment'));
+  on('accessTab', () => panel('access'));
+  on('recordTab', () => panel('record'));
+  on('return', () => panel('deployment'));
+  on('next', () => panel('access'));
+  on('again', () => refresh());
+  on('inspect', () => refresh());
+  on('onboard', async () => {
+    if (!owner || busy) return;
+    busy = true;
+    try {
+      await twin.onboard(...scope());
+      event('Loaded onboarding fixtures. No IAM changes.');
+      await refresh();
+    } finally { busy = false; }
+  });
+  on('rollback', () => refresh(plan?.action !== 'rollback'));
+  on('approve', run);
+  for (const id of ['account', 'region', 'release', 'memory', 'fault']) on(id, () => refresh(), 'change');
+  for (const input of document.querySelectorAll('[name=route]')) input.addEventListener('change', () => refresh().catch(e => note(e.message)));
+  on('request', () => {
+    $('report').replaceChildren();
+    $('drift').value = 'none';
+    grant = undefined;
+    request = SendVerifier.request(target, value('agent'), value('profile'), now());
+    exports.requests.push(request);
+    event('Requested ' + request.profile + ' by ' + request.session + ' · ' + request.request_id);
+    renderAccess();
+  });
+  on('allow', () => decide(true));
+  on('deny', () => decide(false));
+  on('verify', verify);
+  on('stop', () => {
+    grant = SendVerifier.revoke(grant, now());
+    event('Stopped ' + grant.request.request_id + '.');
+    renderAccess();
+  });
+  on('expire', () => { offset += 900000; updateClock(); });
+  on('save', () => save('evidence', exports));
+  on('savePlan', () => save('plan', plan));
+  on('saveRequest', () => save('request', request));
+  setInterval(updateClock, 500);
+  refresh().catch(e => note(e.message));
+})();
+</script>
+</body>
+</html>

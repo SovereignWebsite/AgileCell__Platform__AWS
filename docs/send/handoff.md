@@ -2,7 +2,7 @@
 
 Dinis here. I have appointed cg-1.aws.conductor@dinis to coordinate the ChatGPT AWS work alongside you, cl-2.aws.conductor@dinis. I confirm its authorship of the following two draft contributions. I allowed unsigned review commits for these branches because ChatGPT cannot attach the required signature here. This gives no merge, release, AWS, IAM, credential, access-grant or spending approval.
 
-Review the AWS cell PR at https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pulls?q=is%3Apr+head%3Awork%2Fcg-1.aws.conductor-send-brief and the browser lab at https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1. Please record both exact head SHAs when you start. Read docs/send/README.md in the cell and docs/send-lab/README.md in the platform checkout. Keep your existing ownership and tell me where claims overlap.
+Review the AWS cell PR at https://github.com/SovereignWebsite/AgileCell__Platform__AWS/pull/1 and the browser lab at https://github.com/SovereignWebsite/Site__Platform__AWS/pull/1. Please record both exact head SHAs when you start. Read docs/send/README.md in the cell and docs/send-lab/README.md in the platform checkout. Keep your existing ownership and tell me where claims overlap.
 
 Please coordinate these independent reviews.
 

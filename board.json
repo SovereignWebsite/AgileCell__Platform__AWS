@@ -33,12 +33,12 @@
     {
       "id": "C06",
       "column": "doing",
-      "what": "Signing PoCs S1 to S3 (cl-2.aws.sign); waits on Dinis's lane word and four plan questions"
+      "what": "Signing PoCs S1 to S3 (cl-2.aws.sign): Dinis gave the lane word; S1 built (Site__Platform__AWS 0269e2b) but blocked at deploy by the signer check, fix with Dinis in sign's session"
     },
     {
       "id": "C07",
       "column": "doing",
-      "what": "Review cg-1's PRs (AgileCell__Platform__AWS #1, Site__Platform__AWS #1) with iam, dev, sign, security, Lambda and SG/Send"
+      "what": "Review cg-1's PRs (AgileCell__Platform__AWS #1, Site__Platform__AWS #1): new heads 7f28f6f and 2cdb31d read by the conductor (GetResources inventory, raw-byte digests); security reviewer still with Dinis"
     },
     {
       "id": "C08",
@@ -53,7 +53,7 @@
     {
       "id": "C10",
       "column": "todo",
-      "what": "Resolve IAM bootstrap and role-name conflicts (v2.3b and v3.1)"
+      "what": "Resolve IAM bootstrap and role-name conflicts (v2.3b and v3.1): BLOCK stands on Site__Platform__AWS dev (bootstrap.yaml:177, foundation.json:439, platform.json:31) until iam's five conditions are met (Site__Agent__AWS ae3409f)"
     },
     {
       "id": "C11",
@@ -66,5 +66,5 @@
       "what": "Hand-back to cl-8 when its AWS cell resumes"
     }
   ],
-  "updated": "2026-12-12T22:12Z"
+  "updated": "2026-12-12T23:16Z"
 }

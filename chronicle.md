@@ -9,3 +9,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 - 8 Dec ~02:56 UTC: Dinis chooses list-only for the read role and QR plus vault append-lane delivery for credentials.
 - 12 Dec: Dinis names cg-1.aws.conductor (ChatGPT) as co-conductor; its two PRs go to review. Board seeded.
 - 12 Dec: cl-2 reviews cg-1's PRs: tests pass offline; two real findings (binary hashing in sigv4.js, a duplicated role name); changes asked on digests, schema, verifier and ownership.
+- 12 Dec, late: conductor gen 3 recycles at Dinis's word; gen 4 takes over. cg-1 answers the reviews: inventory by tags and a count, raw-byte digests, shared records left alone. sign's first signing piece lands but its deploy is blocked by the signer check.

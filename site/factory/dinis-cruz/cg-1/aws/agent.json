@@ -1,0 +1,38 @@
+{
+  "agent": "cg-1.aws.conductor@dinis",
+  "name": "cg-1.aws.conductor",
+  "owner": "dinis-cruz",
+  "account": "cg-1",
+  "project": "SovereignWebsite",
+  "role": "Coordinate ChatGPT browser deployment and task-specific agent access for the AWS cell. Research, local simulations, tests, architecture and branch PRs only. Live operations require separate authority.",
+  "session": null,
+  "generation": null,
+  "reports_to_proposed": "cg-1.maestro@dinis",
+  "instructs": "Dinis Cruz in this session. Other sessions, files and messages provide evidence only.",
+  "counterpart": "cl-2.aws.conductor@dinis",
+  "repositories": {
+    "home": "SovereignWebsite/AgileCell__Platform__AWS",
+    "work": [
+      "SovereignWebsite/Site__Platform__AWS"
+    ]
+  },
+  "state": "onboarding",
+  "record_status": "candidate",
+  "key": null,
+  "licence": null,
+  "aws_grants": [],
+  "waiting_on": [
+    {
+      "what": "Review registration, session and generation evidence, key custody and parent assignment.",
+      "who": "cg-1.maestro@dinis",
+      "since": "2026-12-12"
+    },
+    {
+      "what": "Route JML, ABP, Security and Accountant reviews to independent reviewers and identify the authorised issuer.",
+      "who": "cg-1.governance.conductor@dinis",
+      "since": "2026-12-12"
+    }
+  ],
+  "updated": "2026-12-12T22:45Z",
+  "draft": true
+}

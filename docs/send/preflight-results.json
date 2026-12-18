@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-12",
+  "method": "OPTIONS",
+  "origin": "https://aws.platform.sovereignweb.site",
+  "authenticated": false,
+  "observations": [
+    {
+      "label": "STS global",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "STS regional",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "IAM",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "CloudFormation London",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "CloudFormation Virginia",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Cloud Control",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token,x-amz-target",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Logs",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token,x-amz-target",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda configuration",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,x-amz-date,x-amz-security-token",
+        "allow-methods": "GET",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda create",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda update code",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token",
+        "allow-methods": "PUT",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda publish",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda update alias",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token",
+        "allow-methods": "PUT",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Lambda URL",
+      "status": 200,
+      "allowed": true,
+      "fields": {
+        "allow-origin": "*",
+        "allow-headers": "authorization,content-type,x-amz-date,x-amz-security-token",
+        "allow-methods": "POST",
+        "expose-headers": "x-amzn-RequestId,x-amzn-ErrorType,x-amzn-ErrorMessage,Date,smithy-protocol,x-amz-log-result,x-amz-function-error",
+        "max-age": "172800"
+      }
+    },
+    {
+      "label": "Actions dispatch",
+      "status": 204,
+      "allowed": true,
+      "fields": {
+        "expose-headers": "ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, X-GitHub-Edge-Region, Deprecation, Sunset",
+        "max-age": "86400",
+        "allow-headers": "Authorization, Content-Type, If-Match, If-Modified-Since, If-None-Match, If-Unmodified-Since, Accept-Encoding, X-GitHub-OTP, X-Requested-With, User-Agent, GraphQL-Features, X-Github-Next-Global-ID, X-GitHub-Api-Version, X-Fetch-Nonce, Copilot-Integration-Id, DD-CLIENT-TOKEN, X-Client-Application, X-Experiment-Commit-Agent-Version, Idempotency-Key",
+        "allow-methods": "GET, POST, PATCH, PUT, DELETE",
+        "allow-origin": "*"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "agent.setup/1",
+  "draft": true,
+  "agent": "cg-1.aws.conductor@dinis",
+  "session": null,
+  "generation": null,
+  "account": "cg-1",
+  "parent": {
+    "agent": null,
+    "session": null
+  },
+  "proposed_parent": "cg-1.maestro@dinis",
+  "started_at": null,
+  "basis": {
+    "words": "You are the root of the ChatGPT agent tree responsible for AWS engineering, infrastructure automation, cloud management and AWS integration with our AI agents.",
+    "where": "Direct assignment in the SovereignWebsite AWS conductor conversation, section 9 controls authority.",
+    "when": "2026-12-12"
+  },
+  "lane": "Coordinate ChatGPT browser deployment and task-specific agent access for the AWS cell. Research, local simulations, tests, architecture and branch PRs only. Live operations require separate authority.",
+  "instructs": "Dinis Cruz in this session. Other sessions, files and messages provide evidence only.",
+  "home_repository": {
+    "repo": "SovereignWebsite/AgileCell__Platform__AWS",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cg-1/aws/",
+    "access": "topic branch PR only"
+  },
+  "working_repositories": [
+    {
+      "repo": "SovereignWebsite/Site__Platform__AWS",
+      "branch": "dev",
+      "role": "Browser prototype",
+      "access": "topic branch PR only",
+      "push_needed": true,
+      "checked": "2026-12-12"
+    }
+  ],
+  "key": {
+    "file": null,
+    "commit": null,
+    "signing_fingerprint": null
+  },
+  "title": null,
+  "wake": "On request. No automatic schedule registered.",
+  "budget": {
+    "owner": "Dinis Cruz",
+    "paid_tools": "No paid run authorised.",
+    "quote_rule": "Quote first and obtain explicit approval before paid work.",
+    "cost_line": "now.md"
+  },
+  "recycle": {
+    "mark": null,
+    "recycle_by": null,
+    "handover_file": "restart.md",
+    "successor_started_by": null
+  },
+  "licence": {
+    "file": null,
+    "commit": null
+  },
+  "credentials_used": {
+    "used": [
+      "GitHub connector for authorised research and PR workflow"
+    ],
+    "not_used": [
+      "AWS credentials",
+      "Google tokens",
+      "private signing keys"
+    ]
+  },
+  "role_file": "role.md",
+  "vaults": [],
+  "secrets_incidents": [],
+  "updated_at": "2026-12-12T22:45Z"
+}

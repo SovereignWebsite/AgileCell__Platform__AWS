@@ -1,0 +1,78 @@
+{
+  "schema": "sg-send/user-source-review/0.1",
+  "deployable": false,
+  "source": {
+    "repository": "the-cyber-boardroom/SGraph-AI__App__Send",
+    "reference": "522192cdb262551bd495452b4503869ce306690c",
+    "version": "v0.34.6",
+    "reviewedFilesSha256": {
+      "sgraph_ai_app_send/_for_osbot_aws/Lambda__Dependencies__Builder.py": "4ec24f4a2f0560ab66bed7c197cdd5266f8804e8fce16dce0c218499fd9b10a8",
+      "sgraph_ai_app_send/_for_osbot_aws/Lambda__Dependencies__Loader.py": "6296c3ceaa54a68ef8586e9c876dc72b9f665168d744d887d8274b2f93b0e88c",
+      "sgraph_ai_app_send/lambda__user/fast_api/Fast_API__SGraph__App__Send__User.py": "3d05449ba2b475484849af18b27b02113cc3f3dd410029dca5eaf4bf69ddc536",
+      "sgraph_ai_app_send/lambda__user/fast_api/routes/Routes__Vault__Append.py": "d7f2709126f669db677db6f87ec8b0e6f9a1ff1d0463be720f1b2326b8f1f245",
+      "sgraph_ai_app_send/lambda__user/lambda_function/lambda_handler__user.py": "857c1255833b29b5e7d53d7474371d8885a28643c9537185e45b7e1ef09c643c",
+      "sgraph_ai_app_send/lambda__user/user__config.py": "d4c928182e27b83f73dc9eb405cafec6116f8ef1fcbcc1d25af3ea986ffeba9d",
+      "tests/deploy/User__Lambda/deploy_aws/test_Deploy__User__Service__base.py": "e8e1e46b00fefcaf4d74cdc5a3f2518d91ba6e7c0c8544113f21f64cad03062c"
+    },
+    "appendHandlers": 12
+  },
+  "upstreamBuild": {
+    "entryPoint": "sgraph_ai_app_send.lambda__user.lambda_function.lambda_handler__user.run",
+    "platform": "manylinux2014_x86_64",
+    "abi": "cp313",
+    "requirements": [
+      "fastapi-mcp==0.4.0",
+      "httpx==0.28.1",
+      "memory-fs==v0.41.0",
+      "mgraph-ai-service-cache-client==v0.33.0",
+      "mgraph-ai-service-cache==v0.14.0",
+      "osbot-fast-api-serverless==v1.35.0"
+    ],
+    "excludedRuntimePackages": [
+      "boto3",
+      "botocore",
+      "dateutil",
+      "jmespath",
+      "s3transfer",
+      "six",
+      "urllib3"
+    ],
+    "dependencyBucketPattern": "{account}--osbot-lambdas--{region}",
+    "dependencyKey": "lambdas-dependencies-combined/sgraph-send-user-015942c095af.zip",
+    "requirementListHash12": "015942c095af"
+  },
+  "pilot": {
+    "functions": [
+      "User"
+    ],
+    "regionOrder": "US first",
+    "approvedAccount": null,
+    "approvedRegion": null,
+    "storage": "one retained private data bucket per account and region",
+    "initialRouteChecks": [
+      "GET /api/info/health",
+      "GET /api/vault/append/limits"
+    ],
+    "ownerMutations": "blocked pending independent application authorisation tests"
+  },
+  "exampleOnly": {
+    "simulated": true,
+    "account": "twin-new",
+    "region": "us-east-1",
+    "bucket": "sws-send-twin-new-us-east-1",
+    "name": "sg-send-user--dev",
+    "runtime": "python3.13",
+    "architecture": "x86_64",
+    "urlAuth": "AWS_IAM"
+  },
+  "missingReleaseEvidence": [
+    "reviewed full source tree and immutable builder",
+    "transitive dependency lock and wheel digests including mcp<2 compatibility",
+    "runtime dependency integrity and cold-start import tests",
+    "raw SHA-256, compressed and expanded sizes of every release artefact",
+    "trusted signatures, immutable regional versions and template digest",
+    "User-only route allowlist and application authorisation tests",
+    "verified account, region, bucket owner, data root and retention",
+    "independent readback and rollback evidence"
+  ]
+}
